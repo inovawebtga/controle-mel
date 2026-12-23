@@ -21,7 +21,7 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,Jost,system-ui,sans
 .topbar{min-height:82px;padding:12px clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:20px;background:#101b25;border-bottom:1px solid #273644}
 .topbar img{width:min(245px,58%);height:auto;object-fit:contain}
 .topbar-tag{font-size:11px;letter-spacing:2px;color:#e8b83d;font-weight:700}
-.hero-mel{height:clamp(190px,25vw,290px);position:relative;display:flex;align-items:center;padding:clamp(24px,6vw,76px);background-image:linear-gradient(90deg,rgba(10,19,27,.86),rgba(10,19,27,.38) 58%,rgba(10,19,27,.08)),url('https://a0.pickpik.com/images/535/466/fresh-honey-jars-and-honeycomb-on-wooden-table-in-garden.jpg');background-size:cover;background-position:center 54%;color:#fff;overflow:hidden}
+.hero-mel{height:clamp(190px,25vw,290px);position:relative;display:flex;align-items:center;padding:clamp(24px,6vw,76px);background-image:linear-gradient(90deg,rgba(10,19,27,.86),rgba(10,19,27,.38) 58%,rgba(10,19,27,.08)),url('https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center 54%;color:#fff;overflow:hidden}
 .hero-mel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(10,19,27,.18),transparent 60%)}
 .hero-copy{position:relative;z-index:1;animation:heroIn .8s ease both}
 .hero-kicker{font-size:11px;letter-spacing:3px;color:#ffd66c;font-weight:700}
@@ -87,6 +87,51 @@ main{max-width:980px;margin:0 auto;padding:4px 16px 60px}
 :focus-visible{outline:3px solid #c99400;outline-offset:1px}
 #aviso{background:var(--mel2);padding:10px 14px;border-radius:8px;margin-top:14px}
 </style>
+
+<style id="mahan-dashboard-refresh">
+:root{--bg:#080d13;--card:#111a23;--ink:#f4f6f8;--mute:#9aa9b6;--line:#293744;--mel:#f4b51b;--mel2:#30250d;--ok:#35c77a;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 78% 0%,#1d2a32 0%,#0a1017 42%,#070b10 100%);color:#eef3f7;font-family:Inter,Jost,system-ui,sans-serif;min-height:100vh}
+header.topbar{position:relative;z-index:8;display:flex;align-items:center;justify-content:flex-start;text-align:left;background:linear-gradient(110deg,#080d13,#15212b);border-bottom:1px solid #36424a;padding:10px clamp(16px,3vw,42px);min-height:76px;box-shadow:0 8px 28px #0006}
+header.topbar img{display:block;width:clamp(125px,15vw,190px);max-width:48%;height:auto;object-fit:contain;margin:0}
+.topbar-tag{margin-left:auto;font-size:11px;letter-spacing:2px;color:#f6c44d;font-weight:700}
+.hero-mel{height:clamp(150px,20vw,235px);padding:clamp(20px,4vw,54px);background-image:linear-gradient(90deg,rgba(5,10,14,.9),rgba(5,10,14,.54) 48%,rgba(5,10,14,.08)),url('https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=1800&q=85');background-position:center 53%;background-size:cover;border-bottom:1px solid #624915}
+.hero-copy h1{color:#fff;text-shadow:0 3px 16px #000b}.hero-copy p{color:#f3e8cd}
+nav{position:sticky;top:0;z-index:7;justify-content:flex-start;background:rgba(8,14,20,.94);backdrop-filter:blur(14px);border-bottom:1px solid #293744;padding:0 clamp(10px,3vw,42px);box-shadow:0 8px 20px #0005}
+nav button{padding:15px 20px;color:#b9c5ce;border-bottom-width:3px}
+nav button[aria-selected=true]{color:#ffd15d;border-color:#f4b51b}
+main{max-width:1480px;margin:0 auto;padding:22px clamp(14px,3vw,38px) 70px}
+#aviso{background:#182b2a;color:#aaf0c9;border:1px solid #276a50;border-radius:10px;padding:12px 16px}
+#painel h2{color:#f3c85e;font-size:18px;font-weight:700;letter-spacing:.2px;margin:25px 0 13px}
+.duo{gap:16px}
+.card{background:linear-gradient(145deg,#17232d,#101820);border:1px solid #31414d;border-radius:16px;padding:18px;box-shadow:0 8px 24px #0005;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;color:#e9f0f5}
+.card:hover{transform:translateY(-4px);border-color:#c18c21;box-shadow:0 15px 32px #0008,0 0 18px #f2b51b16}
+.card table{color:#e6edf2} th{color:#a9b8c4}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;border:0;padding:0;margin:15px 0 22px}
+.kpi-card{background:linear-gradient(145deg,#1b2934,#101820 72%);border:1px solid #344552;border-radius:16px;min-height:142px;padding:19px;box-shadow:0 8px 25px #0006;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s;animation:kpiIn .6s both}
+.kpi-card:nth-child(1){border-top:2px solid #f4b51b}.kpi-card:nth-child(2){border-top:2px solid #e59a22}.kpi-card:nth-child(3){border-top:2px solid #40c98a}.kpi-card:nth-child(4){border-top:2px solid #36a9df}
+.kpi-card:hover{transform:translateY(-7px) scale(1.018);border-color:#f4c24f;box-shadow:0 18px 38px #0009,0 0 22px #f4b51b20}
+.kpi-card:after{background:radial-gradient(circle,#f4b51b20,transparent 70%)}
+.kpi-top{color:#aebdc8;font-size:11px;letter-spacing:.8px}
+.kpi-icon{background:#3a2d12;color:#ffd05b;border:1px solid #705319;width:36px;height:36px;border-radius:11px}
+.kpi-value{color:#fff;font-size:clamp(22px,2.2vw,31px);font-weight:800;text-shadow:0 2px 12px #f4b51b20}
+.kpi-meta{color:#91a2af}
+.chart-panel{background:linear-gradient(145deg,#17232d,#101820);border:1px solid #354754;border-radius:16px;padding:20px;margin:18px 0 25px;box-shadow:0 8px 24px #0005}
+.chart-title{color:#f4c85b}.chart-subtitle{color:#9aabb8}
+.chart-total{background:#3b2c0c;color:#ffd15b;border:1px solid #765819}
+.chart-bars{border-color:#3a4852;background:repeating-linear-gradient(to top,transparent 0,transparent 46px,#ffffff0a 47px)}
+.chart-bar{background:linear-gradient(180deg,#ffe17a 0%,#f4b51b 48%,#a96608 100%);box-shadow:0 0 14px #e9a91240}
+.chart-tip{background:#f4b51b;color:#17130a;font-weight:700}.chart-label{color:#a8b5bf}
+.item{border-color:#293944;color:#edf2f5}.item small{color:#9baab6}
+input,select{background:#111c25;color:#edf2f5;border-color:#394b58}input::placeholder{color:#80919e}
+label{color:#b5c2cb}
+.principal{background:linear-gradient(120deg,#ffd15b,#e5a20b);color:#211805;border-radius:10px;box-shadow:0 6px 18px #d89b1e30}
+.principal:hover{filter:brightness(1.08);transform:translateY(-2px)}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-mel{height:180px;background-position:58% center}.topbar-tag{font-size:9px;letter-spacing:1px}.chart-bars{height:160px}nav button{padding:13px 14px}}
+@media(max-width:420px){.nums{gap:9px}.kpi-card{padding:13px;min-height:125px}.kpi-value{font-size:21px}.topbar-tag{max-width:48%;text-align:right}.hero-copy h1{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+
 <header class="topbar"><img src="logo.webp" alt="Mahan Ati, Casa do Mel"><span class="topbar-tag">GESTÃO INTELIGENTE DO MEL</span></header>
 <section class="hero-mel" aria-label="Mel e apicultura">
   <div class="hero-copy"><span class="hero-kicker">CASA DO MEL MAHAN ATI</span><h1>Controle e inteligência<br>para o seu negócio.</h1><p>Estoque, vendas e resultados em um só lugar.</p></div>
