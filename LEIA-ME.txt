@@ -1,0 +1,24 @@
+MAHAN ATI - Painel conectado ao Firebase
+
+ARQUIVOS
+- index.html: painel de estoque e vendas
+- logo.webp, capa.webp, faixa.webp: identidade visual
+
+PUBLICAÇÃO NO GITHUB PAGES
+1. Abra o repositório inovawebtga/controle-mel.
+2. Envie/substitua os quatro arquivos acima na raiz do repositório.
+3. Aguarde o GitHub Pages publicar e abra https://inovawebtga.github.io/controle-mel/.
+
+FIREBASE
+- Projeto configurado no index.html: mahan-ati-controle-mel.
+- O painel usa Cloud Firestore pelo SDK compatível carregado via CDN.
+- Coleção usada para lançamentos: movimentos (um documento por lançamento).
+- Documento de preços: config/precos.
+- As regras públicas escolhidas pelo proprietário permitem leitura e gravação sem login. Qualquer pessoa com acesso ao site pode alterar/apagar dados.
+
+PRIMEIRO USO DO ESTOQUE
+O arquivo mantém o histórico de setembro e outubro apenas para consulta; ele não altera o saldo atual.
+Antes de lançar vendas, entre em Outros > Contagem física e registre o saldo contado para cada combinação de variedade, tamanho e local (Baia/Recepção). Faça uma contagem separada para cada item. Depois disso, entradas e saídas atualizam o saldo automaticamente.
+
+OBSERVAÇÃO
+O arquivo antigo dependia do banco interno do Claude (window.claude). Esta versão foi adaptada para gravar os movimentos diretamente no Firestore. O código de configuração Firebase fornecido pelo proprietário está incluído no index.html.

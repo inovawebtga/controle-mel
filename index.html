@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahan Ati Controle de Mel</title>
+<meta name="description" content="Painel de controle de estoque e vendas de mel da Casa do Mel Mahan Ati.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* claro, preto da logo e amarelo-mel; faixa, cabeçalho, abas, conteúdo */
+:root{--bg:#fbfaf6;--card:#fff;--ink:#161512;--mute:#6b675e;--line:#e6e2d7;--mel:#f6c531;--mel2:#fff4cc;--bad:#b3261e;--ok:#2e6b30;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Jost,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h2{font-weight:500;font-size:19px;margin:26px 0 10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<style>
+.faixa{height:64px;overflow:hidden;background:#000}
+.faixa div{height:100%;width:calc(100% + 1099px);background:url(faixa.webp) repeat-x 0 0/1099px 64px;animation:corre 30s linear infinite;will-change:transform}
+@keyframes corre{to{transform:translateX(-1099px)}}
+header{background:#fff;text-align:center;padding:14px 16px}
+header img{width:min(320px,80%);height:auto}
+.capa{display:block;width:100%;height:min(79vw,360px);object-fit:contain;background:#14200f}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;justify-content:safe center;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:#d9d5c9;font:inherit;padding:13px clamp(8px,2.4vw,16px);font-size:clamp(14px,3.8vw,16px);white-space:nowrap;cursor:pointer}
+nav button[aria-selected=true]{color:var(--mel);border-color:var(--mel)}
+main{max-width:980px;margin:0 auto;padding:4px 16px 60px}
+:focus-visible{outline:3px solid #c99400;outline-offset:1px}
+#aviso{background:var(--mel2);padding:10px 14px;border-radius:8px;margin-top:14px}
+</style>
+<div class="faixa" aria-hidden="true"><div></div></div>
+<header><img src="logo.webp" alt="Mahan Ati, Casa do Mel"></header>
+<img class="capa" src="capa.webp" alt="Potes e garrafa de mel Mahan Ati sobre uma pedra">
+<nav role="tablist" id="abas">
+<button data-t="painel" aria-selected="true">Painel</button><button data-t="venda">Registrar venda</button><button data-t="entrada">Entrada</button><button data-t="outros">Outros</button><button data-t="precos">Preços</button>
+</nav>
+<main>
+<div id="aviso" role="status">Carregando o estoque…</div>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--mute);font-size:14px}
+.baixo{background:var(--mel2);color:var(--bad);font-weight:600}
+.nums{display:flex;flex-wrap:wrap;gap:10px 34px;border-top:3px solid var(--mel);padding-top:10px}
+.nums b{display:block;font-size:27px;font-weight:500}
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:14px 0 8px}
+input,select{font:inherit;width:100%;padding:9px 10px;border:1px solid #cbc6b8;border-radius:7px;background:#fff;color:var(--ink)}
+.item{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.item small{display:block;color:var(--mute)}
+.item .d{display:flex;gap:6px;align-items:center;margin-left:auto}
+.mini{font:inherit;font-size:13px;border:1px solid #cbc6b8;background:#fff;border-radius:6px;padding:4px 9px;cursor:pointer}
+.mini.perigo{background:var(--bad);color:#fff;border-color:var(--bad)}
+</style>
+<section id="painel">
+<h2>Estoque agora</h2>
+<div class="duo" id="estoque"></div>
+<p id="total"></p>
+<h2 id="tituloMes">Vendas do mês</h2>
+<div class="nums" id="resumo"></div>
+<h2>Pesquisar lançamentos</h2>
+<div class="filtros">
+<input type="month" id="fMes" aria-label="Mês">
+<select id="fTipo" aria-label="Tipo"><option value="venda">Vendas</option><option value="">Tudo</option><option value="entrada">Entradas</option><option value="retirada">Retiradas</option><option value="quebra">Quebras</option><option value="transf">Transferências</option><option value="ajuste">Contagens</option></select>
+<select id="fVar" aria-label="Variedade"><option value="">Todas as variedades</option><option value="uva">Cipó Uva</option><option value="cer">Cerrado</option></select>
+<select id="fLocal" aria-label="Local"><option value="">Todos os locais</option><option value="baia">Baia</option><option value="rec">Recepção</option></select>
+<select id="fPag" aria-label="Pagamento"><option value="">Qualquer pagamento</option><option>Pix</option><option>Dinheiro</option><option>Débito</option><option>Crédito</option><option>A prazo</option></select>
+<input type="search" id="fBusca" placeholder="Buscar cliente ou observação" aria-label="Buscar">
+</div>
+<p><small>Setembro e outubro vieram da planilha, sem preço. Esse histórico não mexe no estoque.</small></p>
+<p id="achados"></p>
+<div id="lista"></div>
+<p><button class="mini" id="exportar" hidden>Baixar esta lista (planilha CSV)</button></p>
+</section>
+
+<style>
+form{max-width:480px;display:grid;gap:12px;margin-top:8px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+label input,label select{font-size:16px}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.principal{font:inherit;font-weight:600;font-size:17px;background:var(--mel);color:var(--ink);border:0;border-radius:8px;padding:13px;cursor:pointer}
+.principal:disabled{opacity:.45;cursor:default}
+.info{margin:0;min-height:1.4em}
+.erro{color:var(--bad)}.certo{color:var(--ok)}
+</style>
+<section id="venda" hidden><h2>Registrar venda</h2>
+<form id="fv">
+<label>Data<input type="date" id="vData" required></label>
+<label>Saindo de<select id="vLocal"><option value="rec">Recepção</option><option value="baia">Baia</option></select></label>
+<div class="linha"><label>Variedade<select id="vVar"></select></label><label>Tamanho<select id="vTam"></select></label></div>
+<div class="linha"><label>Quantidade<input type="number" id="vQtd" min="1" step="1" inputmode="numeric" required></label><label>Preço unitário (R$)<input type="number" id="vPreco" min="0" step="0.01" inputmode="decimal" required></label></div>
+<label>Pagamento<select id="vPag"><option>Pix</option><option>Dinheiro</option><option>Débito</option><option>Crédito</option><option>A prazo</option></select></label>
+<label>Cliente (opcional)<input id="vCli" maxlength="80"></label>
+<p class="info" id="vInfo"></p>
+<button class="principal">Salvar venda</button>
+<p class="info" id="vMsg" role="status"></p>
+</form></section>
+
+<section id="entrada" hidden><h2>Entrada de mel da fazenda</h2>
+<form id="fe">
+<label>Data<input type="date" id="eData" required></label>
+<label>Guardar em<select id="eLocal"><option value="baia">Baia</option><option value="rec">Recepção</option></select></label>
+<div class="linha"><label>Variedade<select id="eVar"></select></label><label>Tamanho<select id="eTam"></select></label></div>
+<label>Quantidade que chegou<input type="number" id="eQtd" min="1" step="1" inputmode="numeric" required></label>
+<p class="info" id="eInfo"></p>
+<button class="principal">Salvar entrada</button>
+<p class="info" id="eMsg" role="status"></p>
+</form></section>
+
+<section id="outros" hidden><h2>Transferência, retirada, quebra ou contagem</h2><p><small>Primeiro uso: faça uma contagem física de cada variedade, tamanho e local (Baia e Recepção). A contagem grava o saldo inicial real no Firebase. O histórico de setembro e outubro é apenas consulta e não altera o estoque.</small></p>
+<form id="fo">
+<label>O que aconteceu<select id="oTipo"><option value="transf">Transferir entre Baia e Recepção</option><option value="retirada">Retirada de sócio</option><option value="quebra">Quebra</option><option value="ajuste">Contagem física (corrigir saldo)</option></select></label>
+<label>Data<input type="date" id="oData" required></label>
+<label id="oLocalRot">Saindo de<select id="oLocal"><option value="baia">Baia</option><option value="rec">Recepção</option></select></label>
+<div class="linha"><label>Variedade<select id="oVar"></select></label><label>Tamanho<select id="oTam"></select></label></div>
+<label><span id="oQtdRot">Quantidade</span><input type="number" id="oQtd" min="0" step="1" inputmode="numeric" required></label>
+<label><span id="oObsRot">Observação (opcional)</span><input id="oObs" maxlength="80"></label>
+<p class="info" id="oInfo"></p>
+<button class="principal">Salvar</button>
+<p class="info" id="oMsg" role="status"></p>
+</form></section>
+
+<section id="precos" hidden><h2>Preços de tabela</h2>
+<form id="fp"><div id="camposPreco" style="display:grid;gap:10px"></div>
+<button class="principal">Salvar preços</button><p class="info" id="pMsg" role="status"></p></form></section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCsEJq1LAk0Ng9_IeJKjvMtEwLX6s21j5c",
+  authDomain: "mahan-ati-controle-mel.firebaseapp.com",
+  projectId: "mahan-ati-controle-mel",
+  storageBucket: "mahan-ati-controle-mel.firebasestorage.app",
+  messagingSenderId: "931779487650",
+  appId: "1:931779487650:web:f8d308d2c844a5729db4fb",
+  measurementId: "G-QD0TDKG3B0"
+};
+firebase.initializeApp(firebaseConfig);
+</script>
+<script>
+const VAR={uva:'Cipó Uva',cer:'Cerrado'},TAM={'300':'300 g','560':'560 g','1L':'Garrafa 1 L'},LOC={baia:'Baia',rec:'Recepção'};
+const KG={'300':.3,'560':.56,'1L':1.355};
+const NOME={venda:'Venda',entrada:'Entrada',retirada:'Retirada',quebra:'Quebra',transf:'Transferência',ajuste:'Contagem'};
+let precos={uva_300:27,uva_560:50,uva_1L:122,cer_300:15,cer_560:25,cer_1L:55};
+const HIST=[{"id":"h0","tipo":"venda","data":"2026-09-02","local":"","v":"cer","t":"300","qtd":2,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h1","tipo":"venda","data":"2026-09-02","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h2","tipo":"venda","data":"2026-09-02","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h3","tipo":"venda","data":"2026-09-03","local":"","v":"cer","t":"560","qtd":10,"preco":null,"pag":"Dinheiro","cli":"","obs":"","hist":1,"criado":0},{"id":"h4","tipo":"venda","data":"2026-09-03","local":"","v":"cer","t":"1L","qtd":2,"preco":null,"pag":"Dinheiro","cli":"","obs":"","hist":1,"criado":0},{"id":"h5","tipo":"venda","data":"2026-09-04","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h6","tipo":"venda","data":"2026-09-04","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h7","tipo":"venda","data":"2026-09-04","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h8","tipo":"venda","data":"2026-09-04","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h9","tipo":"venda","data":"2026-09-04","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h10","tipo":"venda","data":"2026-09-04","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h11","tipo":"venda","data":"2026-09-08","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h12","tipo":"retirada","data":"2026-09-08","local":"","v":"cer","t":"560","qtd":4,"preco":null,"pag":"","cli":"","obs":"Retirado pelo Francesco","hist":1,"criado":0},{"id":"h13","tipo":"retirada","data":"2026-09-10","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"","cli":"","obs":"Retirado pelo Bruno","hist":1,"criado":0},{"id":"h14","tipo":"venda","data":"2026-09-10","local":"","v":"cer","t":"560","qtd":2,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h15","tipo":"venda","data":"2026-09-11","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h16","tipo":"venda","data":"2026-09-11","local":"","v":"cer","t":"560","qtd":10,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h17","tipo":"venda","data":"2026-09-11","local":"","v":"cer","t":"1L","qtd":2,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h18","tipo":"venda","data":"2026-09-11","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h19","tipo":"venda","data":"2026-09-12","local":"","v":"cer","t":"300","qtd":4,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h20","tipo":"venda","data":"2026-09-14","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h21","tipo":"retirada","data":"2026-09-14","local":"","v":"cer","t":"560","qtd":3,"preco":null,"pag":"","cli":"","obs":"Retirado pelo Rafael","hist":1,"criado":0},{"id":"h22","tipo":"venda","data":"2026-09-14","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h23","tipo":"venda","data":"2026-09-14","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h24","tipo":"venda","data":"2026-09-15","local":"","v":"cer","t":"300","qtd":2,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h25","tipo":"venda","data":"2026-09-15","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Dinheiro","cli":"","obs":"","hist":1,"criado":0},{"id":"h26","tipo":"venda","data":"2026-09-15","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h27","tipo":"venda","data":"2026-09-16","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Dinheiro","cli":"","obs":"","hist":1,"criado":0},{"id":"h28","tipo":"venda","data":"2026-09-17","local":"","v":"cer","t":"300","qtd":2,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h29","tipo":"venda","data":"2026-09-17","local":"","v":"cer","t":"560","qtd":10,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h30","tipo":"venda","data":"2026-09-18","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Dinheiro","cli":"","obs":"","hist":1,"criado":0},{"id":"h31","tipo":"venda","data":"2026-09-18","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h32","tipo":"venda","data":"2026-09-18","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Dinheiro","cli":"","obs":"","hist":1,"criado":0},{"id":"h33","tipo":"venda","data":"2026-09-18","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h34","tipo":"venda","data":"2026-09-18","local":"","v":"cer","t":"1L","qtd":3,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h35","tipo":"venda","data":"2026-09-19","local":"","v":"cer","t":"560","qtd":3,"preco":null,"pag":"A prazo","cli":"Larissa","obs":"","hist":1,"criado":0},{"id":"h36","tipo":"retirada","data":"2026-09-21","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"","cli":"","obs":"Retirado pelo Francesco","hist":1,"criado":0},{"id":"h37","tipo":"retirada","data":"2026-09-21","local":"","v":"cer","t":"560","qtd":12,"preco":null,"pag":"","cli":"","obs":"retirado pelo seu Nilton","hist":1,"criado":0},{"id":"h38","tipo":"retirada","data":"2026-09-21","local":"","v":"cer","t":"560","qtd":2,"preco":null,"pag":"","cli":"","obs":"RETIRADO BRUNO","hist":1,"criado":0},{"id":"h39","tipo":"venda","data":"2026-09-22","local":"","v":"cer","t":"560","qtd":6,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h40","tipo":"venda","data":"2026-09-23","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h41","tipo":"venda","data":"2026-09-24","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"","cli":"José Lucas","obs":"","hist":1,"criado":0},{"id":"h42","tipo":"venda","data":"2026-09-26","local":"","v":"cer","t":"300","qtd":12,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h43","tipo":"venda","data":"2026-09-26","local":"","v":"cer","t":"560","qtd":10,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h44","tipo":"venda","data":"2026-09-26","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h45","tipo":"venda","data":"2026-09-29","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h46","tipo":"venda","data":"2026-09-29","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h47","tipo":"venda","data":"2026-09-29","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h48","tipo":"venda","data":"2026-09-30","local":"","v":"cer","t":"560","qtd":2,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h49","tipo":"venda","data":"2026-09-30","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h50","tipo":"venda","data":"2026-10-01","local":"","v":"cer","t":"560","qtd":3,"preco":null,"pag":"Dinheiro","cli":"","obs":"","hist":1,"criado":0},{"id":"h51","tipo":"venda","data":"2026-10-02","local":"","v":"cer","t":"300","qtd":10,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h52","tipo":"venda","data":"2026-10-02","local":"","v":"cer","t":"560","qtd":2,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h53","tipo":"venda","data":"2026-10-02","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h54","tipo":"venda","data":"2026-10-03","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h55","tipo":"venda","data":"2026-10-05","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h56","tipo":"venda","data":"2026-10-05","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h57","tipo":"venda","data":"2026-10-05","local":"","v":"cer","t":"1L","qtd":2,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h58","tipo":"venda","data":"2026-10-05","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h59","tipo":"venda","data":"2026-10-05","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h60","tipo":"venda","data":"2026-10-05","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h61","tipo":"venda","data":"2026-10-05","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h62","tipo":"venda","data":"2026-10-05","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h63","tipo":"venda","data":"2026-10-05","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h64","tipo":"venda","data":"2026-10-05","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h65","tipo":"venda","data":"2026-10-05","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h66","tipo":"venda","data":"2026-10-06","local":"","v":"cer","t":"560","qtd":10,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h67","tipo":"venda","data":"2026-10-06","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h68","tipo":"venda","data":"2026-10-06","local":"","v":"cer","t":"1L","qtd":2,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h69","tipo":"venda","data":"2026-10-06","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h70","tipo":"venda","data":"2026-10-07","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h71","tipo":"venda","data":"2026-10-07","local":"","v":"cer","t":"560","qtd":10,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h72","tipo":"venda","data":"2026-10-08","local":"","v":"cer","t":"300","qtd":3,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h73","tipo":"venda","data":"2026-10-08","local":"","v":"cer","t":"560","qtd":3,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h74","tipo":"venda","data":"2026-10-08","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h75","tipo":"venda","data":"2026-10-09","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h76","tipo":"venda","data":"2026-10-09","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h77","tipo":"venda","data":"2026-10-09","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h78","tipo":"venda","data":"2026-10-10","local":"","v":"cer","t":"1L","qtd":2,"preco":null,"pag":"Dinheiro","cli":"","obs":"","hist":1,"criado":0},{"id":"h79","tipo":"venda","data":"2026-10-10","local":"","v":"cer","t":"560","qtd":2,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h80","tipo":"venda","data":"2026-10-10","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h81","tipo":"venda","data":"2026-10-10","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h82","tipo":"venda","data":"2026-10-15","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Dinheiro","cli":"","obs":"","hist":1,"criado":0},{"id":"h83","tipo":"venda","data":"2026-10-16","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Dinheiro","cli":"","obs":"","hist":1,"criado":0},{"id":"h84","tipo":"venda","data":"2026-10-19","local":"","v":"cer","t":"560","qtd":10,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h85","tipo":"venda","data":"2026-10-19","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h86","tipo":"venda","data":"2026-10-20","local":"","v":"uva","t":"300","qtd":2,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h87","tipo":"venda","data":"2026-10-20","local":"","v":"uva","t":"560","qtd":2,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h88","tipo":"venda","data":"2026-10-20","local":"","v":"uva","t":"560","qtd":3,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h89","tipo":"venda","data":"2026-10-21","local":"","v":"cer","t":"560","qtd":10,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h90","tipo":"venda","data":"2026-10-21","local":"","v":"uva","t":"560","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h91","tipo":"venda","data":"2026-10-22","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h92","tipo":"venda","data":"2026-10-22","local":"","v":"cer","t":"560","qtd":1,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h93","tipo":"venda","data":"2026-10-22","local":"","v":"uva","t":"300","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h94","tipo":"venda","data":"2026-10-23","local":"","v":"uva","t":"560","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h95","tipo":"venda","data":"2026-10-23","local":"","v":"uva","t":"560","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h96","tipo":"venda","data":"2026-10-23","local":"","v":"uva","t":"1L","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h97","tipo":"venda","data":"2026-10-23","local":"","v":"cer","t":"560","qtd":3,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h98","tipo":"venda","data":"2026-10-26","local":"","v":"cer","t":"1L","qtd":1,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h99","tipo":"venda","data":"2026-10-28","local":"","v":"uva","t":"1L","qtd":1,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h100","tipo":"venda","data":"2026-10-28","local":"","v":"uva","t":"300","qtd":4,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h101","tipo":"venda","data":"2026-10-29","local":"","v":"cer","t":"560","qtd":10,"preco":null,"pag":"Pix","cli":"","obs":"","hist":1,"criado":0},{"id":"h102","tipo":"venda","data":"2026-10-29","local":"","v":"uva","t":"300","qtd":3,"preco":null,"pag":"Crédito","cli":"","obs":"","hist":1,"criado":0},{"id":"h103","tipo":"venda","data":"2026-10-30","local":"","v":"cer","t":"300","qtd":1,"preco":null,"pag":"Dinheiro","cli":"","obs":"","hist":1,"criado":0},{"id":"h104","tipo":"venda","data":"2026-10-31","local":"","v":"uva","t":"1L","qtd":3,"preco":null,"pag":"Débito","cli":"","obs":"","hist":1,"criado":0},{"id":"h105","tipo":"venda","data":"2026-10-31","local":"","v":"cer","t":"560","qtd":24,"preco":null,"pag":"A prazo","cli":"Compacta Comercial","obs":"Mercado; sem data na planilha","hist":1,"criado":0},{"id":"h106","tipo":"venda","data":"2026-10-31","local":"","v":"cer","t":"300","qtd":36,"preco":null,"pag":"A prazo","cli":"Compacta Comercial","obs":"Mercado; sem data na planilha","hist":1,"criado":0},{"id":"h107","tipo":"venda","data":"2026-10-31","local":"","v":"cer","t":"300","qtd":120,"preco":null,"pag":"A prazo","cli":"Super Mais","obs":"Mercado; sem data na planilha","hist":1,"criado":0},{"id":"h108","tipo":"venda","data":"2026-10-31","local":"","v":"cer","t":"560","qtd":48,"preco":null,"pag":"A prazo","cli":"Super Mais","obs":"Mercado; sem data na planilha","hist":1,"criado":0},{"id":"h109","tipo":"retirada","data":"2026-10-31","local":"","v":"uva","t":null,"qtd":2,"preco":null,"pag":"","cli":"","obs":"Clodoveu; sem data e tamanho na planilha","hist":1,"criado":0},{"id":"h110","tipo":"retirada","data":"2026-10-31","local":"","v":"uva","t":null,"qtd":2,"preco":null,"pag":"","cli":"","obs":"Francesco; sem data e tamanho na planilha","hist":1,"criado":0},{"id":"h111","tipo":"retirada","data":"2026-10-31","local":"","v":"uva","t":null,"qtd":4,"preco":null,"pag":"","cli":"","obs":"Nilton; sem data e tamanho na planilha","hist":1,"criado":0},{"id":"h112","tipo":"retirada","data":"2026-10-31","local":"","v":"uva","t":null,"qtd":3,"preco":null,"pag":"","cli":"","obs":"Joana; sem data e tamanho na planilha","hist":1,"criado":0},{"id":"h113","tipo":"retirada","data":"2026-10-31","local":"","v":"cer","t":null,"qtd":1,"preco":null,"pag":"","cli":"","obs":"Joana; sem data e tamanho na planilha","hist":1,"criado":0},{"id":"h114","tipo":"retirada","data":"2026-10-31","local":"","v":"cer","t":null,"qtd":1,"preco":null,"pag":"","cli":"","obs":"Joana; sem data e tamanho na planilha","hist":1,"criado":0},{"id":"h115","tipo":"retirada","data":"2026-10-31","local":"","v":"uva","t":null,"qtd":2,"preco":null,"pag":"","cli":"","obs":"Rafael; sem data e tamanho na planilha","hist":1,"criado":0},{"id":"h116","tipo":"retirada","data":"2026-10-31","local":"","v":"uva","t":null,"qtd":1,"preco":null,"pag":"","cli":"","obs":"Rafael; sem data e tamanho na planilha","hist":1,"criado":0},{"id":"h117","tipo":"retirada","data":"2026-10-31","local":"","v":"uva","t":null,"qtd":3,"preco":null,"pag":"","cli":"","obs":"Francesco; sem data e tamanho na planilha","hist":1,"criado":0},{"id":"h118","tipo":"retirada","data":"2026-10-31","local":"","v":"cer","t":null,"qtd":1,"preco":null,"pag":"","cli":"","obs":"Francesco; sem data e tamanho na planilha","hist":1,"criado":0},{"id":"h119","tipo":"retirada","data":"2026-10-31","local":"","v":"uva","t":null,"qtd":2,"preco":null,"pag":"","cli":"","obs":"Francesco; sem data e tamanho na planilha","hist":1,"criado":0}];
+const todos=()=>movs.concat(HIST).sort((a,b)=>b.data.localeCompare(a.data)||b.criado-a.criado);
+let db=null,downloads=null,meses={},movs=[],pronto=false,ocupado=false,armado='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const hoje=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const br=d=>d.split('-').reverse().join('/');
+const opts=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+
+function saldos(lista){
+  const s={};
+  for(const l in LOC)for(const v in VAR)for(const t in TAM)s[l+v+t]=0;
+  for(const m of lista){
+    if(m.hist)continue;
+    const k=m.local+m.v+m.t;
+    if(m.tipo==='entrada'||m.tipo==='ajuste')s[k]+=m.qtd;
+    else{s[k]-=m.qtd;if(m.tipo==='transf')s[(m.local==='baia'?'rec':'baia')+m.v+m.t]+=m.qtd}
+  }
+  return s;
+}
+
+function desenhar(){
+  const s=saldos(movs);let geral=0,kg=0;
+  $('estoque').innerHTML=Object.entries(LOC).map(([l,nome])=>{
+    let tot=0;
+    const linhas=Object.entries(TAM).map(([t,tn])=>'<tr><td>'+tn+'</td>'+Object.keys(VAR).map(v=>{const q=s[l+v+t];tot+=q;geral+=q;kg+=q*KG[t];return `<td class="${q<10?'baixo':''}">${q}</td>`}).join('')+'</tr>').join('');
+    return `<div class="card"><table><caption style="text-align:left;font-weight:600">${nome}: ${tot} unidades</caption><tr><th>Tamanho</th><th>Cipó Uva</th><th>Cerrado</th></tr>${linhas}</table></div>`;
+  }).join('');
+  $('total').textContent=pronto?`Total: ${geral} unidades (${kg.toLocaleString('pt-BR',{maximumFractionDigits:1})} kg). Em destaque: menos de 10 unidades.`:'';
+
+  const mes=$('fMes').value||hoje().slice(0,7);
+  const vend=todos().filter(m=>m.tipo==='venda'&&m.data.startsWith(mes));
+  const soma=f=>vend.reduce((a,m)=>a+f(m),0);
+  $('tituloMes').textContent='Vendas de '+br(mes);
+  $('resumo').innerHTML=[['Unidades vendidas',soma(m=>m.qtd)],['Peso',soma(m=>m.qtd*(KG[m.t]||0)).toLocaleString('pt-BR',{maximumFractionDigits:1})+' kg'],['Valor vendido',vend.length&&vend.every(m=>m.preco==null)?'sem preço':brl(soma(m=>m.qtd*(m.preco||0)))],['A receber (a prazo)',brl(movs.filter(m=>m.tipo==='venda'&&m.pag==='A prazo'&&!m.recebido).reduce((a,m)=>a+m.qtd*m.preco,0))]].map(([r,v])=>`<div>${r}<b>${v}</b></div>`).join('');
+
+  const L=filtrados();
+  $('achados').textContent=L.length?`${L.length} lançamento(s), ${L.reduce((a,m)=>a+Math.abs(m.qtd),0)} unidades`+($('fTipo').value==='venda'?', '+brl(L.reduce((a,m)=>a+m.qtd*(m.preco||0),0)):''):(pronto?'Nenhum lançamento com esses filtros.':'');
+  $('lista').innerHTML=L.slice(0,300).map(m=>{
+    const onde=m.tipo==='transf'?LOC[m.local]+' → '+LOC[m.local==='baia'?'rec':'baia']:LOC[m.local];
+    const extra=[br(m.data),onde,m.pag&&(m.pag+(m.pag==='A prazo'?(m.recebido?' (recebido)':' (em aberto)'):'')),m.cli,m.obs].filter(Boolean).map(esc).join(' · ');
+    return `<div class="item"><div><strong>${NOME[m.tipo]}: ${m.tipo==='ajuste'&&m.qtd>0?'+':''}${m.qtd} × ${VAR[m.v]} ${TAM[m.t]||'(tamanho não informado)'}</strong><small>${extra}</small></div><div class="d">${m.tipo==='venda'&&m.preco!=null?brl(m.qtd*m.preco):''}${m.pag==='A prazo'&&!m.hist?`<button class="mini" data-rec="${esc(m.id)}">${m.recebido?'Reabrir':'Recebi'}</button>`:''}${m.hist?'<small>da planilha</small>':`<button class="mini ${armado===m.id?'perigo':''}" data-del="${esc(m.id)}">${armado===m.id?'Confirmar exclusão':'Excluir'}</button>`}</div></div>`;
+  }).join('');
+  dicas();
+}
+function filtrados(){
+  const mes=$('fMes').value,tp=$('fTipo').value,v=$('fVar').value,l=$('fLocal').value,p=$('fPag').value,q=$('fBusca').value.trim().toLowerCase();
+  return todos().filter(m=>(!mes||m.data.startsWith(mes))&&(!tp||m.tipo===tp)&&(!v||m.v===v)&&(!l||m.local===l)&&(!p||m.pag===p)&&(!q||((m.cli||'')+' '+(m.obs||'')).toLowerCase().includes(q)));
+}
+function dicas(){
+  const s=saldos(movs);
+  for(const p of['v','e','o']){
+    const local=$(p+'Local').value,q=s[local+$(p+'Var').value+$(p+'Tam').value];
+    let t=pronto?`Saldo em ${LOC[local]}: ${q} unidades.`:'';
+    if(p==='v'){const tot=(+$('vQtd').value||0)*(+$('vPreco').value||0);if(tot)t+=` Total da venda: ${brl(tot)}.`}
+    $(p+'Info').textContent=t;
+  }
+  document.querySelectorAll('.principal,[data-del],[data-rec]').forEach(b=>b.disabled=!pronto||ocupado);
+}
+function precoPadrao(){$('vPreco').value=precos[$('vVar').value+'_'+$('vTam').value];dicas()}
+function camposPreco(){
+  $('camposPreco').innerHTML=Object.keys(VAR).map(v=>Object.keys(TAM).map(t=>`<label>${VAR[v]} ${TAM[t]} (R$)<input type="number" step="0.01" min="0" required id="p_${v}_${t}" value="${+precos[v+'_'+t]}"></label>`).join('')).join('');
+}
+
+async function gravar(id,dados,data){
+  await db.collection('movimentos').doc(id).set({...dados, id});
+}
+async function salvar(msg,fn){
+  if(!pronto||ocupado)return;
+  ocupado=true;dicas();msg.className='info';msg.textContent='Salvando…';
+  try{const texto=await fn();msg.className='info certo';msg.textContent=texto}
+  catch(e){msg.className='info erro';msg.textContent=e.code?'Não salvou. Confira a internet e tente de novo.':e.message}
+  ocupado=false;desenhar();
+}
+function registrar(p,tipo,extra){
+  const data=$(p+'Data').value,local=$(p+'Local').value,v=$(p+'Var').value,t=$(p+'Tam').value;
+  let qtd=Number($(p+'Qtd').value);
+  return salvar($(p+'Msg'),async()=>{
+    const saldo=saldos(movs)[local+v+t];
+    if(!Number.isInteger(qtd)||qtd<0||(qtd===0&&tipo!=='ajuste'))throw new Error('Informe uma quantidade inteira maior que zero.');
+    if(tipo==='ajuste'){qtd-=saldo;if(!qtd)return 'A contagem bate com o saldo. Nada a corrigir.'}
+    else if(tipo!=='entrada'&&qtd>saldo)throw new Error(`Só há ${saldo} em ${LOC[local]}. Faça uma transferência ou confira o estoque.`);
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    await gravar(id,{tipo,data,local,v,t,qtd,criado:Date.now(),...extra},data);
+    $(p+'Qtd').value='';if($(p+'Cli'))$(p+'Cli').value='';if($(p+'Obs'))$(p+'Obs').value='';
+    return `Salvo: ${NOME[tipo].toLowerCase()} de ${VAR[v]} ${TAM[t]} em ${br(data)}.`;
+  });
+}
+
+for(const p of['v','e','o']){
+  $(p+'Var').innerHTML=opts(VAR);$(p+'Tam').innerHTML=opts(TAM);$(p+'Data').value=hoje();
+  $(p+'Data').addEventListener('input',e=>e.target.dataset.editada=e.target.value===hoje()?'':'1');
+}
+const datas=()=>['v','e','o'].forEach(p=>{const d=$(p+'Data');if(!d.dataset.editada)d.value=hoje()});
+$('fMes').value=hoje().slice(0,7);
+camposPreco();precoPadrao();
+
+$('abas').addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;datas();
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);
+  document.querySelectorAll('#abas button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))});
+document.querySelector('main').addEventListener('input',e=>{
+  if(e.target.id==='vVar'||e.target.id==='vTam')precoPadrao();
+  if(e.target.id.startsWith('f'))desenhar();else dicas();
+});
+$('oTipo').addEventListener('change',()=>{const t=$('oTipo').value;
+  $('oLocalRot').firstChild.textContent=t==='ajuste'?'Local contado':'Saindo de';
+  $('oQtdRot').textContent=t==='ajuste'?'Quantidade contada na prateleira':'Quantidade';
+  $('oObsRot').textContent=t==='retirada'?'Quem retirou':'Observação (opcional)';
+  $('oObs').required=t==='retirada'});
+$('fv').addEventListener('submit',e=>{e.preventDefault();datas();registrar('v','venda',{preco:+$('vPreco').value,pag:$('vPag').value,cli:$('vCli').value.trim()})});
+$('fe').addEventListener('submit',e=>{e.preventDefault();datas();registrar('e','entrada',{})});
+$('fo').addEventListener('submit',e=>{e.preventDefault();datas();registrar('o',$('oTipo').value,{obs:$('oObs').value.trim()})});
+$('fp').addEventListener('submit',e=>{e.preventDefault();salvar($('pMsg'),async()=>{
+  const n={};for(const v in VAR)for(const t in TAM)n[v+'_'+t]=+$(`p_${v}_${t}`).value;
+  await db.doc('config/precos').set(n);precos=n;precoPadrao();return 'Preços salvos.'})});
+$('lista').addEventListener('click',e=>{
+  const del=e.target.dataset.del,rec=e.target.dataset.rec,m=movs.find(x=>x.id===(del||rec));
+  if(!m||!pronto||ocupado)return;
+  if(del&&armado!==del){armado=del;desenhar();return}
+  salvar($('achados'),async()=>{
+    if(del){
+      armado='';
+      if(Object.values(saldos(movs.filter(x=>x.id!==del))).some(q=>q<0))throw new Error('Não dá para excluir: o estoque ficaria negativo. Exclua antes a saída que usou esse mel.');
+      await db.collection('movimentos').doc(del).update({apagado:true});return 'Excluído.';
+    }
+    await db.collection('movimentos').doc(rec).update({recebido:!m.recebido});return 'Atualizado.';
+  });
+});
+$('exportar').addEventListener('click',()=>{
+  const c=x=>{let s=String(x??'');if(/^[=+\-@]/.test(s)&&isNaN(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const num=n=>String(n).replace('.',',');
+  const linhas=[['Data','Tipo','Local','Variedade','Tamanho','Quantidade','Preço','Total','Pagamento','Cliente','Observação']].concat(filtrados().map(m=>[br(m.data),NOME[m.tipo],LOC[m.local],VAR[m.v],TAM[m.t]||'',m.qtd,m.preco!=null?num(m.preco):'',m.preco!=null?num((m.preco*m.qtd).toFixed(2)):'',m.pag,m.cli,m.obs]));
+  const blob=new Blob(['\ufeff'+linhas.map(l=>l.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mel-mahan-ati.csv';a.click();URL.revokeObjectURL(url);
+});
+
+function avisar(t){$('aviso').textContent=t;$('aviso').hidden=!t}
+desenhar();
+$('exportar').hidden=false;
+(async()=>{
+  try{
+    db=firebase.firestore();
+    const espera=setTimeout(()=>avisar('Ainda sem resposta do Firebase. Confira a internet e atualize a página.'),10000);
+    const falha=e=>{clearTimeout(espera);pronto=false;avisar('Não consegui acessar o banco: '+(e&&e.message?e.message:'verifique as regras do Firestore.'));dicas()};
+    db.collection('movimentos').onSnapshot(q=>{
+      movs=[];
+      q.docs.forEach(d=>{const m=d.data();if(!m.apagado&&m.tipo)movs.push({id:d.id,...m})});
+      movs.sort((a,b)=>b.data.localeCompare(a.data)||(b.criado||0)-(a.criado||0));
+      if(!q.metadata.fromCache){clearTimeout(espera);pronto=true;avisar('Conectado ao Firebase. Seus lançamentos ficam salvos na nuvem.');setTimeout(()=>avisar(''),3500)}
+      desenhar();
+    },falha);
+    db.doc('config/precos').onSnapshot(s=>{if(s.exists){precos={...precos,...s.data()};if(!$('precos').contains(document.activeElement))camposPreco();if(!$('vQtd').value)precoPadrao()}},falha);
+  }catch(e){pronto=false;avisar('Erro ao iniciar o Firebase. Confira a configuração e recarregue a página.');dicas()}
+})();
+</script>
+</body>
+</html>
