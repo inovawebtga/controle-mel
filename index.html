@@ -97,6 +97,21 @@ main .filtros input,main .filtros select{background:#fff!important;color:#17212b
 main button:focus-visible{outline:3px solid #f4b51b!important;outline-offset:3px}
 </style>
 
+
+<style id="mahan-stock-layout">
+.stock-board{background:linear-gradient(145deg,#14232d,#0d171f);border:1px solid #344957;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px #0005;margin:12px 0 8px}
+.stock-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;background:linear-gradient(110deg,#1c303b,#14212b);border-bottom:1px solid #344957}
+.stock-top>div:first-child{display:grid;gap:4px}.stock-kicker{font-size:10px;letter-spacing:2px;color:#f5c34e;font-weight:800}.stock-top strong{font-size:21px;color:#fff}.stock-top small{font-size:12px;color:#a9b9c4}
+.stock-total{display:grid;justify-items:end}.stock-total strong{font-size:34px;line-height:1;color:#ffd15b}.stock-total span{font-size:11px;color:#a9b9c4;text-transform:uppercase;letter-spacing:1px}
+.stock-table-wrap{padding:8px 18px 0;overflow-x:auto}.stock-table{min-width:390px}.stock-table th,.stock-table td{padding:13px 12px;border-bottom:1px solid #2a3b46}.stock-table th{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#9eafbb}.stock-table td{font-size:16px;font-weight:700;color:#eef3f6}.stock-table td:first-child{font-weight:600;color:#c5d0d8}.stock-table .baixo{background:#4a3015;color:#ffd15b}.stock-foot{display:flex;justify-content:space-between;align-items:center;padding:15px 24px;color:#a9b9c4;font-size:12px}.stock-foot strong{color:#f4c34e;font-size:17px}
+.section-intro{max-width:720px;color:#a9b9c4;background:#14212b;border:1px solid #344957;border-radius:12px;padding:13px 16px;margin:0 0 18px}
+#venda form,#entrada form,#outros form{max-width:760px;background:linear-gradient(145deg,#14232d,#101a22);border:1px solid #344957;border-radius:16px;padding:22px;box-shadow:0 12px 28px #0004;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#venda form>label:first-child,#venda form>.linha,#venda form>.info,#venda form>button,#entrada form>label:first-child,#entrada form>.linha,#entrada form>.info,#entrada form>button,#outros form>label:first-child,#outros form>label:nth-of-type(2),#outros form>.linha,#outros form>.info,#outros form>button{grid-column:1/-1}
+#venda form label,#entrada form label,#outros form label{color:#c4d0d8;font-weight:600}
+#venda form input,#venda form select,#entrada form input,#entrada form select,#outros form input,#outros form select{min-height:44px}
+#venda form .principal,#entrada form .principal,#outros form .principal{margin-top:4px}
+@media(max-width:620px){.stock-top{padding:17px}.stock-top strong{font-size:18px}.stock-total strong{font-size:28px}#venda form,#entrada form,#outros form{grid-template-columns:1fr;padding:15px}#venda form>*,#entrada form>*,#outros form>*{grid-column:1/-1!important}.linha{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <style>
@@ -163,7 +178,7 @@ label{color:#b5c2cb}
   <div class="hero-copy"><span class="hero-kicker">CASA DO MEL MAHAN ATI</span><h1>Controle e inteligência<br>para o seu negócio.</h1><p>Estoque, vendas e resultados em um só lugar.</p></div>
 </section>
 <nav role="tablist" id="abas">
-<button data-t="painel" aria-selected="true">Painel</button><button data-t="venda">Registrar venda</button><button data-t="entrada">Entrada</button><button data-t="outros">Outros</button><button data-t="precos">Preços</button>
+<button data-t="painel" aria-selected="true">Painel</button><button data-t="venda">Registrar venda</button><button data-t="entrada">Entrada</button><button data-t="outros">Lançamentos</button><button data-t="precos">Preços</button>
 </nav>
 <main>
 <div id="aviso" role="status">Carregando o estoque…</div>
@@ -196,9 +211,9 @@ input,select{font:inherit;width:100%;padding:9px 10px;border:1px solid #cbc6b8;b
 <h2>Pesquisar lançamentos</h2>
 <div class="filtros">
 <input type="month" id="fMes" aria-label="Mês">
-<select id="fTipo" aria-label="Tipo"><option value="venda">Vendas</option><option value="">Tudo</option><option value="entrada">Entradas</option><option value="retirada">Retiradas</option><option value="quebra">Quebras</option><option value="transf">Transferências</option><option value="ajuste">Contagens</option></select>
+<select id="fTipo" aria-label="Tipo"><option value="venda">Vendas</option><option value="">Tudo</option><option value="entrada">Entradas</option><option value="retirada">Retiradas</option><option value="quebra">Quebras</option><option value="ajuste">Contagens</option></select>
 <select id="fVar" aria-label="Variedade"><option value="">Todas as variedades</option><option value="uva">Cipó Uva</option><option value="cer">Cerrado</option></select>
-<select id="fLocal" aria-label="Local"><option value="">Todos os locais</option><option value="baia">Baia</option><option value="rec">Recepção</option></select>
+
 <select id="fPag" aria-label="Pagamento"><option value="">Qualquer pagamento</option><option>Pix</option><option>Dinheiro</option><option>Débito</option><option>Crédito</option><option>A prazo</option></select>
 <input type="search" id="fBusca" placeholder="Buscar cliente ou observação" aria-label="Buscar">
 </div>
@@ -221,7 +236,7 @@ label input,label select{font-size:16px}
 <section id="venda" hidden><h2>Registrar venda</h2>
 <form id="fv">
 <label>Data<input type="date" id="vData" required></label>
-<label>Saindo de<select id="vLocal"><option value="rec">Recepção</option><option value="baia">Baia</option></select></label>
+
 <div class="linha"><label>Variedade<select id="vVar"></select></label><label>Tamanho<select id="vTam"></select></label></div>
 <div class="linha"><label>Quantidade<input type="number" id="vQtd" min="1" step="1" inputmode="numeric" required></label><label>Preço unitário (R$)<input type="number" id="vPreco" min="0" step="0.01" inputmode="decimal" required></label></div>
 <label>Pagamento<select id="vPag"><option>Pix</option><option>Dinheiro</option><option>Débito</option><option>Crédito</option><option>A prazo</option></select></label>
@@ -234,7 +249,7 @@ label input,label select{font-size:16px}
 <section id="entrada" hidden><h2>Entrada de mel da fazenda</h2>
 <form id="fe">
 <label>Data<input type="date" id="eData" required></label>
-<label>Guardar em<select id="eLocal"><option value="baia">Baia</option><option value="rec">Recepção</option></select></label>
+
 <div class="linha"><label>Variedade<select id="eVar"></select></label><label>Tamanho<select id="eTam"></select></label></div>
 <label>Quantidade que chegou<input type="number" id="eQtd" min="1" step="1" inputmode="numeric" required></label>
 <p class="info" id="eInfo"></p>
@@ -242,11 +257,11 @@ label input,label select{font-size:16px}
 <p class="info" id="eMsg" role="status"></p>
 </form></section>
 
-<section id="outros" hidden><h2>Transferência, retirada, quebra ou contagem</h2><p><small>Primeiro uso: faça uma contagem física de cada variedade, tamanho e local (Baia e Recepção). A contagem grava o saldo inicial real no Firebase. O histórico de setembro e outubro é apenas consulta e não altera o estoque.</small></p>
+<section id="outros" hidden><h2>Lançamentos de estoque</h2><p class="section-intro">Registre retiradas, quebras e contagens físicas. Todos os movimentos atualizam um único estoque geral.</p>
 <form id="fo">
-<label>O que aconteceu<select id="oTipo"><option value="transf">Transferir entre Baia e Recepção</option><option value="retirada">Retirada de sócio</option><option value="quebra">Quebra</option><option value="ajuste">Contagem física (corrigir saldo)</option></select></label>
+<label>Tipo de lançamento<select id="oTipo"><option value="retirada">Retirada</option><option value="quebra">Quebra</option><option value="ajuste">Contagem física do estoque</option></select></label>
 <label>Data<input type="date" id="oData" required></label>
-<label id="oLocalRot">Saindo de<select id="oLocal"><option value="baia">Baia</option><option value="rec">Recepção</option></select></label>
+
 <div class="linha"><label>Variedade<select id="oVar"></select></label><label>Tamanho<select id="oTam"></select></label></div>
 <label><span id="oQtdRot">Quantidade</span><input type="number" id="oQtd" min="0" step="1" inputmode="numeric" required></label>
 <label><span id="oObsRot">Observação (opcional)</span><input id="oObs" maxlength="80"></label>
@@ -275,7 +290,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 </script>
 <script>
-const VAR={uva:'Cipó Uva',cer:'Cerrado'},TAM={'300':'300 g','560':'560 g','1L':'Garrafa 1 L'},LOC={baia:'Baia',rec:'Recepção'};
+const VAR={uva:'Cipó Uva',cer:'Cerrado'},TAM={'300':'300 g','560':'560 g','1L':'Garrafa 1 L'};
 const KG={'300':.3,'560':.56,'1L':1.355};
 const NOME={venda:'Venda',entrada:'Entrada',retirada:'Retirada',quebra:'Quebra',transf:'Transferência',ajuste:'Contagem'};
 let precos={uva_300:27,uva_560:50,uva_1L:122,cer_300:15,cer_560:25,cer_1L:55};
@@ -291,12 +306,12 @@ const opts=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>
 
 function saldos(lista){
   const s={};
-  for(const l in LOC)for(const v in VAR)for(const t in TAM)s[l+v+t]=0;
+  for(const v in VAR)for(const t in TAM)s[v+t]=0;
   for(const m of lista){
-    if(m.hist)continue;
-    const k=m.local+m.v+m.t;
+    if(m.hist||m.tipo==='transf'||!m.v||!m.t)continue;
+    const k=m.v+m.t;
     if(m.tipo==='entrada'||m.tipo==='ajuste')s[k]+=m.qtd;
-    else{s[k]-=m.qtd;if(m.tipo==='transf')s[(m.local==='baia'?'rec':'baia')+m.v+m.t]+=m.qtd}
+    else s[k]-=m.qtd;
   }
   return s;
 }
@@ -312,11 +327,8 @@ function desenharGrafico(mes,vendas){
 }
 function desenhar(){
   const s=saldos(movs);let geral=0,kg=0;
-  $('estoque').innerHTML=Object.entries(LOC).map(([l,nome])=>{
-    let tot=0;
-    const linhas=Object.entries(TAM).map(([t,tn])=>'<tr><td>'+tn+'</td>'+Object.keys(VAR).map(v=>{const q=s[l+v+t];tot+=q;geral+=q;kg+=q*KG[t];return `<td class="${q<10?'baixo':''}">${q}</td>`}).join('')+'</tr>').join('');
-    return `<div class="card"><table><caption style="text-align:left;font-weight:600">${nome}: ${tot} unidades</caption><tr><th>Tamanho</th><th>Cipó Uva</th><th>Cerrado</th></tr>${linhas}</table></div>`;
-  }).join('');
+  const linhas=Object.entries(TAM).map(([t,tn])=>'<tr><td>'+tn+'</td>'+Object.keys(VAR).map(v=>{const q=s[v+t]||0;geral+=q;kg+=q*KG[t];return `<td class="${q<10?'baixo':''}">${q}</td>`}).join('')+'</tr>').join('');
+  $('estoque').innerHTML=`<div class="stock-board"><div class="stock-top"><div><span class="stock-kicker">VISÃO GERAL</span><strong>Estoque disponível</strong><small>Saldo consolidado de todos os produtos</small></div><div class="stock-total"><strong>${geral}</strong><span>unidades</span></div></div><div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>Tamanho</th><th>Cipó Uva</th><th>Cerrado</th></tr></thead><tbody>${linhas}</tbody></table></div><div class="stock-foot"><span>Peso estimado total</span><strong>${kg.toLocaleString('pt-BR',{maximumFractionDigits:1})} kg</strong></div></div>`;
   $('total').textContent=pronto?`Total: ${geral} unidades (${kg.toLocaleString('pt-BR',{maximumFractionDigits:1})} kg). Em destaque: menos de 10 unidades.`:'';
 
   const mes=$('fMes').value||hoje().slice(0,7);
@@ -335,21 +347,20 @@ function desenhar(){
   const L=filtrados();
   $('achados').textContent=L.length?`${L.length} lançamento(s), ${L.reduce((a,m)=>a+Math.abs(m.qtd),0)} unidades`+($('fTipo').value==='venda'?', '+brl(L.reduce((a,m)=>a+m.qtd*(m.preco||0),0)):''):(pronto?'Nenhum lançamento com esses filtros.':'');
   $('lista').innerHTML=L.slice(0,300).map(m=>{
-    const onde=m.tipo==='transf'?LOC[m.local]+' → '+LOC[m.local==='baia'?'rec':'baia']:LOC[m.local];
-    const extra=[br(m.data),onde,m.pag&&(m.pag+(m.pag==='A prazo'?(m.recebido?' (recebido)':' (em aberto)'):'')),m.cli,m.obs].filter(Boolean).map(esc).join(' · ');
+    const extra=[br(m.data),m.tipo==='transf'?'transferência antiga (não altera o estoque geral)':'Estoque geral',m.pag&&(m.pag+(m.pag==='A prazo'?(m.recebido?' (recebido)':' (em aberto)'):'')),m.cli,m.obs].filter(Boolean).map(esc).join(' · ');
     return `<div class="item"><div><strong>${NOME[m.tipo]}: ${m.tipo==='ajuste'&&m.qtd>0?'+':''}${m.qtd} × ${VAR[m.v]} ${TAM[m.t]||'(tamanho não informado)'}</strong><small>${extra}</small></div><div class="d">${m.tipo==='venda'&&m.preco!=null?brl(m.qtd*m.preco):''}${m.pag==='A prazo'&&!m.hist?`<button class="mini" data-rec="${esc(m.id)}">${m.recebido?'Reabrir':'Recebi'}</button>`:''}${m.hist?'<small>da planilha</small>':`<button class="mini ${armado===m.id?'perigo':''}" data-del="${esc(m.id)}">${armado===m.id?'Confirmar exclusão':'Excluir'}</button>`}</div></div>`;
   }).join('');
   dicas();
 }
 function filtrados(){
-  const mes=$('fMes').value,tp=$('fTipo').value,v=$('fVar').value,l=$('fLocal').value,p=$('fPag').value,q=$('fBusca').value.trim().toLowerCase();
-  return todos().filter(m=>(!mes||m.data.startsWith(mes))&&(!tp||m.tipo===tp)&&(!v||m.v===v)&&(!l||m.local===l)&&(!p||m.pag===p)&&(!q||((m.cli||'')+' '+(m.obs||'')).toLowerCase().includes(q)));
+  const mes=$('fMes').value,tp=$('fTipo').value,v=$('fVar').value,p=$('fPag').value,q=$('fBusca').value.trim().toLowerCase();
+  return todos().filter(m=>(!mes||m.data.startsWith(mes))&&(!tp||m.tipo===tp)&&(!v||m.v===v)&&(!p||m.pag===p)&&(!q||((m.cli||'')+' '+(m.obs||'')).toLowerCase().includes(q)));
 }
 function dicas(){
   const s=saldos(movs);
   for(const p of['v','e','o']){
-    const local=$(p+'Local').value,q=s[local+$(p+'Var').value+$(p+'Tam').value];
-    let t=pronto?`Saldo em ${LOC[local]}: ${q} unidades.`:'';
+    const q=s[$(p+'Var').value+$(p+'Tam').value]||0;
+    let t=pronto?`Saldo no estoque geral: ${q} unidades.`:'';
     if(p==='v'){const tot=(+$('vQtd').value||0)*(+$('vPreco').value||0);if(tot)t+=` Total da venda: ${brl(tot)}.`}
     $(p+'Info').textContent=t;
   }
@@ -371,17 +382,17 @@ async function salvar(msg,fn){
   ocupado=false;desenhar();
 }
 function registrar(p,tipo,extra){
-  const data=$(p+'Data').value,local=$(p+'Local').value,v=$(p+'Var').value,t=$(p+'Tam').value;
+  const data=$(p+'Data').value,local='geral',v=$(p+'Var').value,t=$(p+'Tam').value;
   let qtd=Number($(p+'Qtd').value);
   return salvar($(p+'Msg'),async()=>{
     const saldo=saldos(movs)[local+v+t];
     if(!Number.isInteger(qtd)||qtd<0||(qtd===0&&tipo!=='ajuste'))throw new Error('Informe uma quantidade inteira maior que zero.');
     if(tipo==='ajuste'){qtd-=saldo;if(!qtd)return 'A contagem bate com o saldo. Nada a corrigir.'}
-    else if(tipo!=='entrada'&&qtd>saldo)throw new Error(`Só há ${saldo} em ${LOC[local]}. Faça uma transferência ou confira o estoque.`);
+    else if(tipo!=='entrada'&&qtd>saldo)throw new Error(`Só há ${saldo} unidades disponíveis no estoque geral.`);
     const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     await gravar(id,{tipo,data,local,v,t,qtd,criado:Date.now(),...extra},data);
     $(p+'Qtd').value='';if($(p+'Cli'))$(p+'Cli').value='';if($(p+'Obs'))$(p+'Obs').value='';
-    return `Salvo: ${NOME[tipo].toLowerCase()} de ${VAR[v]} ${TAM[t]} em ${br(data)}.`;
+    return `Salvo: ${NOME[tipo].toLowerCase()} de ${VAR[v]} ${TAM[t]} no estoque geral em ${br(data)}.`;
   });
 }
 
@@ -401,8 +412,7 @@ document.querySelector('main').addEventListener('input',e=>{
   if(e.target.id.startsWith('f'))desenhar();else dicas();
 });
 $('oTipo').addEventListener('change',()=>{const t=$('oTipo').value;
-  $('oLocalRot').firstChild.textContent=t==='ajuste'?'Local contado':'Saindo de';
-  $('oQtdRot').textContent=t==='ajuste'?'Quantidade contada na prateleira':'Quantidade';
+  $('oQtdRot').textContent=t==='ajuste'?'Quantidade total contada no estoque':'Quantidade';
   $('oObsRot').textContent=t==='retirada'?'Quem retirou':'Observação (opcional)';
   $('oObs').required=t==='retirada'});
 $('fv').addEventListener('submit',e=>{e.preventDefault();datas();registrar('v','venda',{preco:+$('vPreco').value,pag:$('vPag').value,cli:$('vCli').value.trim()})});
@@ -427,7 +437,7 @@ $('lista').addEventListener('click',e=>{
 $('exportar').addEventListener('click',()=>{
   const c=x=>{let s=String(x??'');if(/^[=+\-@]/.test(s)&&isNaN(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
   const num=n=>String(n).replace('.',',');
-  const linhas=[['Data','Tipo','Local','Variedade','Tamanho','Quantidade','Preço','Total','Pagamento','Cliente','Observação']].concat(filtrados().map(m=>[br(m.data),NOME[m.tipo],LOC[m.local],VAR[m.v],TAM[m.t]||'',m.qtd,m.preco!=null?num(m.preco):'',m.preco!=null?num((m.preco*m.qtd).toFixed(2)):'',m.pag,m.cli,m.obs]));
+  const linhas=[['Data','Tipo','Estoque','Variedade','Tamanho','Quantidade','Preço','Total','Pagamento','Cliente','Observação']].concat(filtrados().map(m=>[br(m.data),NOME[m.tipo],m.tipo==='transf'?'Transferência antiga':'Estoque geral',VAR[m.v],TAM[m.t]||'',m.qtd,m.preco!=null?num(m.preco):'',m.preco!=null?num((m.preco*m.qtd).toFixed(2)):'',m.pag,m.cli,m.obs]));
   const blob=new Blob(['\ufeff'+linhas.map(l=>l.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mel-mahan-ati.csv';a.click();URL.revokeObjectURL(url);
 });
