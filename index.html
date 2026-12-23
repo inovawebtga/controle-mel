@@ -14,6 +14,63 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Jost,system-u
 h2{font-weight:500;font-size:19px;margin:26px 0 10px}
 [hidden]{display:none!important}
 </style>
+
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--mute:#687785;--line:#e3e9ee;--mel:#e7a916;--mel2:#fff3d0;--bad:#b3261e;--ok:#23835b;color-scheme:light}
+body{background:var(--bg);color:var(--ink);font-family:Inter,Jost,system-ui,sans-serif}
+.topbar{min-height:82px;padding:12px clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:20px;background:#101b25;border-bottom:1px solid #273644}
+.topbar img{width:min(245px,58%);height:auto;object-fit:contain}
+.topbar-tag{font-size:11px;letter-spacing:2px;color:#e8b83d;font-weight:700}
+.hero-mel{height:clamp(190px,25vw,290px);position:relative;display:flex;align-items:center;padding:clamp(24px,6vw,76px);background-image:linear-gradient(90deg,rgba(10,19,27,.86),rgba(10,19,27,.38) 58%,rgba(10,19,27,.08)),url('https://a0.pickpik.com/images/535/466/fresh-honey-jars-and-honeycomb-on-wooden-table-in-garden.jpg');background-size:cover;background-position:center 54%;color:#fff;overflow:hidden}
+.hero-mel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(10,19,27,.18),transparent 60%)}
+.hero-copy{position:relative;z-index:1;animation:heroIn .8s ease both}
+.hero-kicker{font-size:11px;letter-spacing:3px;color:#ffd66c;font-weight:700}
+.hero-copy h1{font-size:clamp(27px,4vw,46px);line-height:1.05;margin:12px 0 10px;font-weight:650;letter-spacing:-1px}
+.hero-copy p{margin:0;color:#f3ead7;font-size:clamp(13px,1.5vw,17px)}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+nav{background:#101b25;justify-content:flex-start;padding:0 clamp(8px,4vw,48px);box-shadow:0 5px 18px #14202b18}
+nav button{padding:15px 18px;color:#c8d1d9;font-weight:600}
+nav button[aria-selected=true]{color:#ffd05a;border-color:#e7a916}
+main{max-width:1240px;padding:18px clamp(14px,3vw,32px) 70px}
+#aviso{background:#fff5d9;border:1px solid #f0d58a;color:#73520b;padding:11px 15px;border-radius:10px;font-weight:600}
+#painel h2{font-size:19px;font-weight:700;letter-spacing:-.3px;margin:26px 0 13px;color:#253544}
+#painel h2:first-child{margin-top:18px}
+.duo{gap:16px}
+.card{background:#fff;border:1px solid #e5ebef;border-radius:15px;padding:17px;box-shadow:0 5px 18px rgba(24,43,58,.045);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 13px 28px rgba(24,43,58,.11)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border:0;padding:0;margin:14px 0 22px}
+.kpi-card{position:relative;overflow:hidden;min-height:132px;padding:18px 18px 16px;background:#fff;border:1px solid #e4eaf0;border-radius:15px;box-shadow:0 5px 18px rgba(24,43,58,.05);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;animation:kpiIn .55s ease both}
+.kpi-card:nth-child(2){animation-delay:.06s}.kpi-card:nth-child(3){animation-delay:.12s}.kpi-card:nth-child(4){animation-delay:.18s}
+.kpi-card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 16px 30px rgba(24,43,58,.13);border-color:#e8bb50}
+.kpi-card:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;right:-32px;top:-38px;background:rgba(231,169,22,.11)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#687785;font-size:12px;font-weight:700;letter-spacing:.35px;text-transform:uppercase}
+.kpi-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#fff3d0;color:#9b6c00;font-size:17px}
+.kpi-value{display:block;margin:12px 0 5px;color:#172b3a;font-size:clamp(22px,2.2vw,30px);line-height:1.1;font-weight:750;letter-spacing:-.8px}
+.kpi-meta{font-size:11px;color:#8a97a2}
+@keyframes kpiIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.chart-panel{background:#fff;border:1px solid #e4eaf0;border-radius:15px;padding:18px 20px 16px;margin:18px 0 24px;box-shadow:0 5px 18px rgba(24,43,58,.045)}
+.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.chart-title{font-weight:750;color:#253544}
+.chart-subtitle{font-size:12px;color:#87939d;margin-top:3px}
+.chart-total{font-size:12px;font-weight:700;color:#946900;background:#fff5d9;padding:7px 10px;border-radius:20px;white-space:nowrap}
+.chart-bars{height:190px;display:flex;align-items:flex-end;gap:clamp(3px,1vw,10px);padding:10px 3px 0;border-bottom:1px solid #e6ebef;overflow-x:auto}
+.chart-col{height:100%;min-width:18px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}
+.chart-bar-wrap{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.chart-bar{width:min(100%,34px);min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#f6cb56,#d9950b);transform-origin:bottom;animation:barGrow .7s cubic-bezier(.2,.8,.2,1) both;transition:filter .2s ease,transform .2s ease}
+.chart-col:hover .chart-bar{filter:saturate(1.35) brightness(1.04);transform:scaleX(1.14)}
+.chart-col:hover .chart-tip{opacity:1;transform:translate(-50%,-5px)}
+.chart-tip{position:absolute;left:50%;bottom:calc(var(--bar-h) + 8px);z-index:2;opacity:0;pointer-events:none;transform:translate(-50%,3px);transition:.18s ease;background:#172b3a;color:white;padding:6px 8px;border-radius:7px;font-size:11px;white-space:nowrap;box-shadow:0 5px 14px #172b3a33}
+.chart-label{font-size:10px;color:#82909b}
+@keyframes barGrow{from{transform:scaleY(.08);opacity:.4}to{transform:scaleY(1);opacity:1}}
+#estoque .card table{font-size:14px}
+#estoque .card caption{color:#263746;padding-bottom:8px}
+.item{border-bottom:1px solid #e9eef2}
+.principal{background:linear-gradient(135deg,#f7c84e,#e6a414);box-shadow:0 5px 14px #e3a61930;transition:transform .2s,box-shadow .2s}
+.principal:hover{transform:translateY(-2px);box-shadow:0 9px 20px #e3a61955}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar-tag{font-size:9px;letter-spacing:1px}.hero-mel{background-position:58% center}.chart-bars{height:160px}}
+@media(max-width:420px){.nums{gap:9px}.kpi-card{padding:13px;min-height:120px}.kpi-value{font-size:22px}.chart-panel{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <style>
@@ -30,9 +87,10 @@ main{max-width:980px;margin:0 auto;padding:4px 16px 60px}
 :focus-visible{outline:3px solid #c99400;outline-offset:1px}
 #aviso{background:var(--mel2);padding:10px 14px;border-radius:8px;margin-top:14px}
 </style>
-<div class="faixa" aria-hidden="true"><div></div></div>
-<header><img src="logo.webp" alt="Mahan Ati, Casa do Mel"></header>
-<img class="capa" src="capa.webp" alt="Potes e garrafa de mel Mahan Ati sobre uma pedra">
+<header class="topbar"><img src="logo.webp" alt="Mahan Ati, Casa do Mel"><span class="topbar-tag">GESTÃO INTELIGENTE DO MEL</span></header>
+<section class="hero-mel" aria-label="Mel e apicultura">
+  <div class="hero-copy"><span class="hero-kicker">CASA DO MEL MAHAN ATI</span><h1>Controle e inteligência<br>para o seu negócio.</h1><p>Estoque, vendas e resultados em um só lugar.</p></div>
+</section>
 <nav role="tablist" id="abas">
 <button data-t="painel" aria-selected="true">Painel</button><button data-t="venda">Registrar venda</button><button data-t="entrada">Entrada</button><button data-t="outros">Outros</button><button data-t="precos">Preços</button>
 </nav>
@@ -63,6 +121,7 @@ input,select{font:inherit;width:100%;padding:9px 10px;border:1px solid #cbc6b8;b
 <p id="total"></p>
 <h2 id="tituloMes">Vendas do mês</h2>
 <div class="nums" id="resumo"></div>
+<div class="chart-panel" id="graficoVendas" aria-label="Gráfico dinâmico de vendas do mês"></div>
 <h2>Pesquisar lançamentos</h2>
 <div class="filtros">
 <input type="month" id="fMes" aria-label="Mês">
@@ -171,6 +230,15 @@ function saldos(lista){
   return s;
 }
 
+function desenharGrafico(mes,vendas){
+  const porDia={};
+  vendas.forEach(m=>{const dia=m.data.slice(8,10);porDia[dia]=(porDia[dia]||0)+m.qtd});
+  const dias=Object.keys(porDia).sort((a,b)=>Number(a)-Number(b));
+  const total=vendas.reduce((a,m)=>a+m.qtd,0);
+  if(!dias.length){$('graficoVendas').innerHTML='<div class="chart-head"><div><div class="chart-title">Movimento de vendas</div><div class="chart-subtitle">Unidades vendidas por dia</div></div></div><p style="color:#87939d;font-size:13px">Ainda não há vendas registradas neste mês.</p>';return}
+  const max=Math.max(1,...dias.map(d=>porDia[d]));
+  $('graficoVendas').innerHTML=`<div class="chart-head"><div><div class="chart-title">Movimento de vendas</div><div class="chart-subtitle">Unidades vendidas por dia · ${br(mes+'-01').slice(3)}</div></div><span class="chart-total">${total} unidades no mês</span></div><div class="chart-bars">${dias.map((d,i)=>{const q=porDia[d],h=Math.max(4,Math.round(q/max*100));return `<div class="chart-col"><div class="chart-bar-wrap" style="--bar-h:${h}%"><span class="chart-tip">${d}/${mes.slice(5)} · ${q} un.</span><div class="chart-bar" style="height:${h}%;animation-delay:${Math.min(i,18)*.025}s"></div></div><span class="chart-label">${d}</span></div>`}).join('')}</div>`;
+}
 function desenhar(){
   const s=saldos(movs);let geral=0,kg=0;
   $('estoque').innerHTML=Object.entries(LOC).map(([l,nome])=>{
@@ -184,7 +252,14 @@ function desenhar(){
   const vend=todos().filter(m=>m.tipo==='venda'&&m.data.startsWith(mes));
   const soma=f=>vend.reduce((a,m)=>a+f(m),0);
   $('tituloMes').textContent='Vendas de '+br(mes);
-  $('resumo').innerHTML=[['Unidades vendidas',soma(m=>m.qtd)],['Peso',soma(m=>m.qtd*(KG[m.t]||0)).toLocaleString('pt-BR',{maximumFractionDigits:1})+' kg'],['Valor vendido',vend.length&&vend.every(m=>m.preco==null)?'sem preço':brl(soma(m=>m.qtd*(m.preco||0)))],['A receber (a prazo)',brl(movs.filter(m=>m.tipo==='venda'&&m.pag==='A prazo'&&!m.recebido).reduce((a,m)=>a+m.qtd*m.preco,0))]].map(([r,v])=>`<div>${r}<b>${v}</b></div>`).join('');
+  const receber=movs.filter(m=>m.tipo==='venda'&&m.pag==='A prazo'&&!m.recebido).reduce((a,m)=>a+m.qtd*m.preco,0);
+  $('resumo').innerHTML=[
+    ['Unidades vendidas',soma(m=>m.qtd),'▦','Quantidade no período'],
+    ['Peso comercializado',soma(m=>m.qtd*(KG[m.t]||0)).toLocaleString('pt-BR',{maximumFractionDigits:1})+' kg','◈','Volume convertido em kg'],
+    ['Faturamento',vend.length&&vend.every(m=>m.preco==null)?'Sem preços':brl(soma(m=>m.qtd*(m.preco||0))),'↗','Vendas com preço registrado'],
+    ['A receber',brl(receber),'◷','Vendas a prazo em aberto']
+  ].map(([r,v,i,meta])=>`<div class="kpi-card"><div class="kpi-top"><span>${r}</span><span class="kpi-icon">${i}</span></div><strong class="kpi-value">${v}</strong><span class="kpi-meta">${meta}</span></div>`).join('');
+  desenharGrafico(mes,vend);
 
   const L=filtrados();
   $('achados').textContent=L.length?`${L.length} lançamento(s), ${L.reduce((a,m)=>a+Math.abs(m.qtd),0)} unidades`+($('fTipo').value==='venda'?', '+brl(L.reduce((a,m)=>a+m.qtd*(m.preco||0),0)):''):(pronto?'Nenhum lançamento com esses filtros.':'');
