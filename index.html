@@ -71,6 +71,32 @@ main{max-width:1240px;padding:18px clamp(14px,3vw,32px) 70px}
 @media(max-width:420px){.nums{gap:9px}.kpi-card{padding:13px;min-height:120px}.kpi-value{font-size:22px}.chart-panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+
+<style id="mahan-form-contrast">
+/* Campos claros com texto escuro: leitura e seleção visíveis */
+main input,main select,main textarea,
+main input[type="date"],main input[type="month"],main input[type="number"],
+main input[type="search"],main input[type="text"],main input[type="email"]{
+  background:#fff!important;
+  color:#17212b!important;
+  -webkit-text-fill-color:#17212b;
+  border:1px solid #aebbc5!important;
+  border-radius:8px;
+  caret-color:#17212b;
+  color-scheme:light;
+}
+main select option{background:#fff!important;color:#17212b!important}
+main input::placeholder,main textarea::placeholder{color:#667784!important;opacity:1}
+main input:focus,main select:focus,main textarea:focus{
+  outline:3px solid rgba(231,169,22,.28)!important;
+  border-color:#bd8508!important;
+  box-shadow:0 0 0 2px rgba(231,169,22,.12);
+}
+main label{color:#e8edf1!important;font-weight:600}
+main .filtros input,main .filtros select{background:#fff!important;color:#17212b!important}
+main button:focus-visible{outline:3px solid #f4b51b!important;outline-offset:3px}
+</style>
+
 </head>
 <body>
 <style>
