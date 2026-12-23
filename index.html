@@ -13,6 +13,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Jost,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 h2{font-weight:500;font-size:19px;margin:26px 0 10px}
 [hidden]{display:none!important}
+
+.assinatura{width:min(1180px,calc(100% - 32px));margin:28px auto 0;padding:18px 12px 24px;text-align:center;border-top:1px solid rgba(212,164,67,.22);color:#87939d;font-size:12px;letter-spacing:.04em}
+.assinatura strong{color:#d8ad55;font-weight:700}
 </style>
 
 <style>
@@ -283,6 +286,7 @@ label input,label select{font-size:16px}
 <form id="fp"><div id="camposPreco" style="display:grid;gap:10px"></div>
 <button class="principal">Salvar preços</button><p class="info" id="pMsg" role="status"></p></form></section>
 </main>
+<footer class="assinatura">Feito por <strong>Rayssa Lino</strong></footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
