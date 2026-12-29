@@ -113,7 +113,7 @@ main button:focus-visible{outline:3px solid #f4b51b!important;outline-offset:3px
 #venda form label,#entrada form label,#outros form label,#estoqueFazenda form label,#transferencia form label{color:#c4d0d8;font-weight:600}
 #venda form input,#venda form select,#entrada form input,#entrada form select,#outros form input,#outros form select,#estoqueFazenda form input,#estoqueFazenda form select,#transferencia form input,#transferencia form select{min-height:44px}
 #venda form .principal,#entrada form .principal,#outros form .principal,#estoqueFazenda form .principal,#transferencia form .principal{margin-top:4px}
-@media(max-width:620px){.stock-top{padding:17px}.stock-top strong{font-size:18px}.stock-total strong{font-size:28px}#venda form,#entrada form,#outros form{grid-template-columns:1fr;padding:15px}#venda form>*,#entrada form>*,#outros form>*{grid-column:1/-1!important}.linha{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.stock-top{padding:17px}.stock-top strong{font-size:18px}.stock-total strong{font-size:28px}#venda form,#entrada form,#outros form,#estoqueFazenda form,#transferencia form{grid-template-columns:1fr;padding:15px}#venda form>*,#entrada form>*,#outros form>*,#estoqueFazenda form>*,#transferencia form>*{grid-column:1/-1!important}.linha{grid-template-columns:1fr 1fr}}
 </style>
 <style id="mahan-carousel">
 /* Carrossel com proporção consistente e sem cortar/deformar as fotografias */
@@ -396,7 +396,7 @@ function desenhar(){
 }
 function filtrados(){
   const mes=$('fMes').value,tp=$('fTipo').value,v=$('fVar').value,p=$('fPag').value,q=$('fBusca').value.trim().toLowerCase();
-  return todos().filter(m=>(!mes||m.data.startsWith(mes))&&(!tp||m.tipo===tp)&&(!v||m.v===v)&&(!p||m.pag===p)&&(!q||((m.cli||'')+' '+(m.obs||'')).toLowerCase().includes(q)));
+  return todos().filter(m=>(m.deposito!=='fazenda'||m.tipo==='transferencia')&&(!mes||m.data.startsWith(mes))&&(!tp||m.tipo===tp)&&(!v||m.v===v)&&(!p||m.pag===p)&&(!q||((m.cli||'')+' '+(m.obs||'')).toLowerCase().includes(q)));
 }
 function desenharEstoqueFazenda(){
   const s=saldos(movs,'fazenda');let total=0,kg=0;
@@ -473,7 +473,7 @@ $('oTipo').addEventListener('change',()=>{const t=$('oTipo').value;
   $('oObsRot').textContent=t==='retirada'?'Quem retirou':t==='entrada'?'Origem/fornecedor (opcional)':'Observação (opcional)';
   $('oObs').required=t==='retirada'});
 $('vModalidade').addEventListener('change',alternarModalidade);alternarModalidade();
-$('fv').addEventListener('submit',e=>{e.preventDefault();datas();const socio=$('vModalidade').value==='socio';if(socio){const nome=$('vSocio').value.trim();if(!nome){$('vSocio').focus();return}registrar('v','socio',{preco:null,pag:'Sócios',cli:nome,obs:'Retirada de sócio — sem cobrança'});}else{registrar('v','venda',{preco:+$('vPreco').value,pag:$('vPag').value,cli:$('vCli').value.trim()})}});
+$('fv').addEventListener('submit',e=>{e.preventDefault();if(!liberarAcesso('central'))return;datas();const socio=$('vModalidade').value==='socio';if(socio){const nome=$('vSocio').value.trim();if(!nome){$('vSocio').focus();return}registrar('v','socio',{preco:null,pag:'Sócios',cli:nome,obs:'Retirada de sócio — sem cobrança'});}else{registrar('v','venda',{preco:+$('vPreco').value,pag:$('vPag').value,cli:$('vCli').value.trim()})}});
 
 $('fo').addEventListener('submit',e=>{e.preventDefault();if(!liberarAcesso('central'))return;datas();registrar('o',$('oTipo').value,{obs:$('oObs').value.trim()})});
 $('formFazenda').addEventListener('submit',e=>{e.preventDefault();if(!liberarAcesso('fazenda'))return;dataNova();const v=$('fazVar').value,t=$('fazTam').value,q=Number($('fazQtd').value),data=$('fazData').value,obs=$('fazObs').value.trim();salvar($('fazMsg'),async()=>{if(!Number.isInteger(q)||q<=0)throw new Error('Informe uma quantidade inteira maior que zero.');const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),m={tipo:'entrada',data,local:'fazenda',deposito:'fazenda',origem:'beneficiamento',v,t,qtd:q,obs,criado:Date.now()};await gravar(id,m,data);await registrarAuditoria('entrada','Mel beneficiado na Fazenda Aparecida da Serra: '+q+' × '+VAR[v]+' '+TAM[t],{produto:VAR[v]+' '+TAM[t],quantidade:'Quantidade: '+q,data,estoque:'Aparecida da Serra',observacao:obs});$('fazQtd').value='';$('fazObs').value='';return 'Recebimento registrado no estoque Aparecida da Serra.'})});
@@ -488,7 +488,7 @@ $('lista').addEventListener('click',e=>{
   salvar($('achados'),async()=>{
     if(del){
       armado='';
-      if(Object.values(saldos(movs.filter(x=>x.id!==del))).some(q=>q<0))throw new Error('Não dá para excluir: o estoque ficaria negativo. Exclua antes a saída que usou esse mel.');
+      const restantes=movs.filter(x=>x.id!==del);if(Object.values(saldos(restantes,'central')).some(q=>q<0)||Object.values(saldos(restantes,'fazenda')).some(q=>q<0))throw new Error('Não dá para excluir: essa alteração deixaria um dos estoques negativo. Confira as saídas e transferências posteriores.');
       await db.collection('movimentos').doc(del).update({apagado:true});await registrarAuditoria('exclusao','Exclusão de '+NOME[m.tipo]+': '+m.qtd+' × '+VAR[m.v]+' '+(TAM[m.t]||''),{produto:VAR[m.v]+' '+(TAM[m.t]||''),quantidade:'Quantidade: '+m.qtd,data:m.data,registro:del});return 'Excluído.';
     }
     await db.collection('movimentos').doc(rec).update({recebido:!m.recebido});await registrarAuditoria('recebido',(m.recebido?'Reabertura':'Recebimento confirmado')+' de venda a prazo: '+m.qtd+' × '+VAR[m.v]+' '+TAM[m.t],{produto:VAR[m.v]+' '+TAM[m.t],quantidade:'Quantidade: '+m.qtd,data:m.data,cliente:m.cli||''});return 'Atualizado.';
@@ -497,7 +497,7 @@ $('lista').addEventListener('click',e=>{
 $('exportar').addEventListener('click',()=>{
   const c=x=>{let s=String(x??'');if(/^[=+\-@]/.test(s)&&isNaN(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
   const num=n=>String(n).replace('.',',');
-  const linhas=[['Data','Tipo','Estoque','Variedade','Tamanho','Quantidade','Preço','Total','Pagamento','Cliente','Observação']].concat(filtrados().map(m=>[br(m.data),NOME[m.tipo],m.tipo==='transf'?'Transferência antiga':'Estoque geral',VAR[m.v],TAM[m.t]||'',m.qtd,m.preco!=null?num(m.preco):'',m.preco!=null?num((m.preco*m.qtd).toFixed(2)):'',m.pag,m.cli,m.obs]));
+  const linhas=[['Data','Tipo','Estoque','Variedade','Tamanho','Quantidade','Preço','Total','Pagamento','Cliente','Observação']].concat(filtrados().map(m=>[br(m.data),NOME[m.tipo],m.tipo==='transferencia'?'Transferência Aparecida da Serra → Escritório Central':(m.deposito==='fazenda'?'Estoque Aparecida da Serra':'Estoque Escritório Central'),VAR[m.v],TAM[m.t]||'',m.qtd,m.preco!=null?num(m.preco):'',m.preco!=null?num((m.preco*m.qtd).toFixed(2)):'',m.pag,m.cli,m.obs]));
   const blob=new Blob(['\ufeff'+linhas.map(l=>l.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mel-mahan-ati.csv';a.click();URL.revokeObjectURL(url);
 });
