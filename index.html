@@ -253,6 +253,9 @@ input,select{font:inherit;width:100%;padding:9px 10px;border:1px solid #cbc6b8;b
 .item{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
 .item small{display:block;color:var(--mute)}
 .item .d{display:flex;gap:6px;align-items:center;margin-left:auto}
+.historico-registros{margin:12px 0 24px;border:1px solid var(--line);border-radius:12px;padding:4px 14px;background:var(--card)}
+.registro-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.registro-item:last-child{border-bottom:0}.registro-item small{display:block;color:var(--mute);margin-top:4px}.registro-valor{white-space:nowrap}.historico-vazio{color:var(--mute);padding:10px 0}.dash-note{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;color:var(--mute)}.dash-note p{margin:5px 0 0}
 .mini{font:inherit;font-size:13px;border:1px solid #cbc6b8;background:#fff;border-radius:6px;padding:4px 9px;cursor:pointer}
 .mini.perigo{background:var(--bad);color:#fff;border-color:var(--bad)}
 </style>
@@ -263,18 +266,7 @@ input,select{font:inherit;width:100%;padding:9px 10px;border:1px solid #cbc6b8;b
 <div class="dash-heading sales-heading"><div><span class="dash-eyebrow">DESEMPENHO COMERCIAL</span><h2 id="tituloMes">Indicadores de vendas</h2><p>Resultados das vendas realizadas no período selecionado.</p></div></div>
 <div class="sales-period"><label for="fMes">Período dos indicadores</label><input type="month" id="fMes" aria-label="Mês"></div><div class="nums" id="resumo"></div>
 <div class="chart-panel" id="graficoVendas" aria-label="Gráfico dinâmico de vendas do mês"></div>
-<div class="dash-heading search-heading"><div><span class="dash-eyebrow">CONSULTA E CONFERÊNCIA</span><h2>Pesquisar movimentações</h2><p>Encontre vendas, entradas, retiradas e transferências.</p></div></div>
-<div class="filtros">
-<select id="fTipo" aria-label="Tipo"><option value="venda">Vendas</option><option value="socio">Retiradas dos sócios</option><option value="">Tudo</option><option value="entrada">Recebimentos</option><option value="retirada">Retiradas</option><option value="quebra">Quebras</option><option value="ajuste">Contagens</option><option value="transferencia">Transferências recebidas</option></select>
-<select id="fVar" aria-label="Variedade"><option value="">Todas as variedades</option><option value="uva">Cipó Uva</option><option value="cer">Cerrado</option></select>
-
-<select id="fPag" aria-label="Pagamento"><option value="">Qualquer pagamento</option><option>Pix</option><option>Dinheiro</option><option>Débito</option><option>Crédito</option><option>A prazo</option></select>
-<input type="search" id="fBusca" placeholder="Buscar cliente ou observação" aria-label="Buscar">
-</div>
-<p><small>Setembro e outubro vieram da planilha, sem preço. Esse histórico não mexe no estoque.</small></p>
-<p id="achados"></p>
-<div id="lista"></div>
-<p><button class="mini" id="exportar" hidden>Baixar esta lista (planilha CSV)</button></p>
+<div class="dash-note"><span class="dash-eyebrow">RESUMO EXECUTIVO</span><p>Consulte os registros detalhados nas abas de cada estoque e na aba de transferências. Esta tela fica dedicada aos indicadores e saldos.</p></div>
 </section>
 
 <style>
@@ -301,7 +293,7 @@ label input,label select{font-size:16px}
 <p class="info" id="vMsg" role="status"></p>
 </form></section>
 
-<section id="outros" hidden><h2>Lançamentos</h2><p class="section-intro">Registre somente o mel recebido por vocês e os movimentos do estoque sob seu controle: vendas, retiradas, quebras e contagens.</p>
+<section id="outros" hidden><h2>Estoque Escritório Central</h2><p class="section-intro">Registre as movimentações do estoque central. O histórico abaixo é somente para consulta.</p><div id="historicoCentral" class="historico-registros"></div><h2>Registrar movimentação</h2>
 <form id="fo">
 <label>Tipo de lançamento<select id="oTipo"><option value="entrada">Recebimento — mel que chegou até nós</option><option value="retirada">Retirada</option><option value="quebra">Quebra</option><option value="ajuste">Contagem física do estoque</option></select></label>
 <label>Data<input type="date" id="oData" required></label>
@@ -317,8 +309,8 @@ label input,label select{font-size:16px}
 <section id="precos" hidden><h2>Preços de tabela</h2>
 <form id="fp"><div id="camposPreco" style="display:grid;gap:10px"></div>
 <button class="principal">Salvar preços</button><p class="info" id="pMsg" role="status"></p></form></section><section id="auditoria" hidden><h2>Auditoria de atividades</h2><p class="section-intro">Histórico de vendas, recebimentos, retiradas, quebras, contagens, exclusões, recebimentos de vendas a prazo e alterações de preços.</p><div class="audit-filtros"><input id="auditPessoa" type="search" placeholder="Filtrar por pessoa"><select id="auditAcao"><option value="">Todas as atividades</option><option value="venda">Vendas</option><option value="socio">Retiradas dos sócios</option><option value="entrada">Recebimentos</option><option value="retirada">Retiradas</option><option value="quebra">Quebras</option><option value="ajuste">Contagens</option><option value="exclusao">Exclusões</option><option value="recebido">Recebimento de venda a prazo</option><option value="precos">Alterações de preços</option><option value="transferencia">Transferências</option></select><input id="auditData" type="date" aria-label="Filtrar por data"></div><p id="auditResumo" class="kpi-meta">Carregando histórico de auditoria…</p><div id="auditLista" class="audit-lista"><div class="audit-vazio">Aguardando conexão com o Firebase.</div></div></section>
-<section id="estoqueFazenda" hidden><h2>Estoque Aparecida da Serra</h2><p class="section-intro">Registre aqui o mel que foi beneficiado na fazenda. Este estoque fica separado do escritório central e só diminui quando uma transferência é registrada.</p><div id="saldoFazenda"></div><h2>Registrar mel beneficiado</h2><form id="formFazenda"><label>Data do beneficiamento<input type="date" id="fazData" required></label><div class="linha"><label>Variedade<select id="fazVar"></select></label><label>Tamanho<select id="fazTam"></select></label></div><label>Quantidade beneficiada<input type="number" id="fazQtd" min="1" step="1" required inputmode="numeric"></label><label>Observação (opcional)<input id="fazObs" maxlength="120" placeholder="Lote ou observação"></label><p class="info" id="fazInfo"></p><button class="principal">Registrar no estoque da fazenda</button><p class="info" id="fazMsg" role="status"></p></form></section>
-<section id="transferencia" hidden><h2>Transferência de estoque</h2><p class="section-intro">Use quando o mel sair da Fazenda Aparecida da Serra em direção ao Escritório Central. A operação baixa o estoque da fazenda e credita o mesmo produto no escritório, sem permitir saldo negativo.</p><div id="saldoTransferencia"></div><form id="formTransferencia"><label>Data do envio<input type="date" id="trData" required></label><div class="linha"><label>Variedade<select id="trVar"></select></label><label>Tamanho<select id="trTam"></select></label></div><label>Quantidade enviada<input type="number" id="trQtd" min="1" step="1" required inputmode="numeric"></label><label>Observação (opcional)<input id="trObs" maxlength="120" placeholder="Motorista, lote ou observação"></label><p class="info" id="trInfo"></p><button class="principal">Confirmar transferência para o escritório</button><p class="info" id="trMsg" role="status"></p></form></section>
+<section id="estoqueFazenda" hidden><h2>Estoque Aparecida da Serra</h2><p class="section-intro">Registre aqui o mel beneficiado na fazenda. O histórico abaixo é somente para consulta. As transferências ficam identificadas como saídas para o escritório.</p><div id="saldoFazenda"></div><h2>Histórico do estoque da fazenda</h2><div id="historicoFazenda" class="historico-registros"></div><h2>Registrar mel beneficiado</h2><form id="formFazenda"><label>Data do beneficiamento<input type="date" id="fazData" required></label><div class="linha"><label>Variedade<select id="fazVar"></select></label><label>Tamanho<select id="fazTam"></select></label></div><label>Quantidade beneficiada<input type="number" id="fazQtd" min="1" step="1" required inputmode="numeric"></label><label>Observação (opcional)<input id="fazObs" maxlength="120" placeholder="Lote ou observação"></label><p class="info" id="fazInfo"></p><button class="principal">Registrar no estoque da fazenda</button><p class="info" id="fazMsg" role="status"></p></form></section>
+<section id="transferencia" hidden><h2>Transferência de estoque</h2><p class="section-intro">Use quando o mel sair da Fazenda Aparecida da Serra em direção ao Escritório Central. A operação baixa o estoque da fazenda e credita o mesmo produto no escritório, sem permitir saldo negativo. O histórico abaixo é somente para consulta.</p><div id="saldoTransferencia"></div><h2>Histórico de transferências</h2><div id="historicoTransferencias" class="historico-registros"></div><form id="formTransferencia"><label>Data do envio<input type="date" id="trData" required></label><div class="linha"><label>Variedade<select id="trVar"></select></label><label>Tamanho<select id="trTam"></select></label></div><label>Quantidade enviada<input type="number" id="trQtd" min="1" step="1" required inputmode="numeric"></label><label>Observação (opcional)<input id="trObs" maxlength="120" placeholder="Motorista, lote ou observação"></label><p class="info" id="trInfo"></p><button class="principal">Confirmar transferência para o escritório</button><p class="info" id="trMsg" role="status"></p></form></section>
 </main>
 <footer class="assinatura">Feito por <strong>Rayssa Lino</strong></footer>
 
@@ -430,17 +422,24 @@ function desenhar(){
   ].map(([r,v,i,meta])=>`<div class="kpi-card"><div class="kpi-top"><span>${r}</span><span class="kpi-icon">${i}</span></div><strong class="kpi-value">${v}</strong><span class="kpi-meta">${meta}</span></div>`).join('');
   desenharGrafico(mes,vend);
 
-  const L=filtrados();
-  $('achados').textContent=L.length?`${L.length} lançamento(s), ${L.reduce((a,m)=>a+Math.abs(m.qtd),0)} unidades`+($('fTipo').value==='venda'?', '+brl(L.reduce((a,m)=>a+m.qtd*(m.preco||0),0)):''):(pronto?'Nenhum lançamento com esses filtros.':'');
-  $('lista').innerHTML=L.slice(0,300).map(m=>{
-    const extra=[br(m.data),m.tipo==='transferencia'?'Fazenda Aparecida da Serra → Escritório Central':(m.deposito==='fazenda'?'Estoque Aparecida da Serra':'Estoque Escritório Central'),m.pag&&(m.pag+(m.pag==='A prazo'?(m.recebido?' (recebido)':' (em aberto)'):'')),m.cli,m.obs].filter(Boolean).map(esc).join(' · ');
-    return `<div class="item"><div><strong>${NOME[m.tipo]}: ${m.tipo==='ajuste'&&m.qtd>0?'+':''}${m.qtd} × ${VAR[m.v]} ${TAM[m.t]||'(tamanho não informado)'}</strong><small>${extra}</small></div><div class="d">${m.tipo==='venda'&&m.preco!=null?brl(m.qtd*m.preco):''}${m.pag==='A prazo'&&!m.hist?`<button class="mini" data-rec="${esc(m.id)}">${m.recebido?'Reabrir':'Recebi'}</button>`:''}${m.hist?'<small>da planilha</small>':`<button class="mini ${armado===m.id?'perigo':''}" data-del="${esc(m.id)}">${armado===m.id?'Confirmar exclusão':'Excluir'}</button>`}</div></div>`;
-  }).join('');
+  desenharHistoricos();
   dicas();
 }
-function filtrados(){
-  const mes=$('fMes').value,tp=$('fTipo').value,v=$('fVar').value,p=$('fPag').value,q=$('fBusca').value.trim().toLowerCase();
-  return todos().filter(m=>(m.deposito!=='fazenda'||m.tipo==='transferencia')&&(!mes||m.data.startsWith(mes))&&(!tp||m.tipo===tp)&&(!v||m.v===v)&&(!p||m.pag===p)&&(!q||((m.cli||'')+' '+(m.obs||'')).toLowerCase().includes(q)));
+function desenharHistoricos(){
+  const item=m=>{
+    const tipo=m.tipo==='transferencia'?(m.depositoOrigem==='fazenda'?'Transferência enviada ao escritório':'Transferência recebida da fazenda'):(NOME[m.tipo]||'Movimentação');
+    const detalhes=[br(m.data),VAR[m.v],TAM[m.t]||'Tamanho não informado',m.pag,m.cli,m.obs,m.hist?'Histórico importado da planilha':''].filter(Boolean).map(esc).join(' · ');
+    const valor=m.tipo==='venda'&&m.preco!=null?brl(m.qtd*m.preco):'';
+    const status=m.pag==='A prazo'?(m.recebido?' · Recebido':' · Em aberto'):'';
+    return `<article class="registro-item"><div><strong>${esc(tipo)} · ${esc(String(m.qtd))} × ${esc(VAR[m.v]||'Produto')} ${esc(TAM[m.t]||'')}</strong><small>${detalhes}${status?' · '+esc(status):''}</small></div><strong class="registro-valor">${esc(valor)}</strong></article>`;
+  };
+  const central=todos().filter(m=>m.tipo==='transferencia'?m.depositoDestino==='central':(m.deposito||'central')==='central');
+  const fazenda=movs.filter(m=>m.tipo==='transferencia'?m.depositoOrigem==='fazenda':m.deposito==='fazenda');
+  const transferencias=movs.filter(m=>m.tipo==='transferencia');
+  const render=(id,lista,vazio)=>{$(id).innerHTML=lista.length?lista.slice(0,500).map(item).join(''):`<p class="historico-vazio">${vazio}</p>`};
+  render('historicoCentral',central,'Nenhuma movimentação registrada no Escritório Central.');
+  render('historicoFazenda',fazenda,'Nenhuma movimentação registrada na Fazenda.');
+  render('historicoTransferencias',transferencias,'Nenhuma transferência registrada.');
 }
 function desenharEstoqueFazenda(){
   const s=saldos(movs,'fazenda');
@@ -457,7 +456,7 @@ function dicas(){
     if(p==='v'&&$('vModalidade').value!=='socio'){const tot=(+$('vQtd').value||0)*(+$('vPreco').value||0);if(tot)t+=` Total da venda: ${brl(tot)}.`}
     $(p+'Info').textContent=t;
   }
-  document.querySelectorAll('.principal,[data-del],[data-rec]').forEach(b=>b.disabled=!pronto||ocupado);
+  document.querySelectorAll('.principal').forEach(b=>b.disabled=!pronto||ocupado);
 }
 function precoPadrao(){$('vPreco').value=precos[$('vVar').value+'_'+$('vTam').value];dicas()}
 function alternarModalidade(){const socio=$('vModalidade').value==='socio';$('vVendaCampos').hidden=socio;$('vPrecoCampo').hidden=socio;$('vSocioCampo').hidden=!socio;$('vPreco').required=!socio;$('vPag').required=!socio;$('vSocio').required=socio;$('vInfo').textContent=socio?'Retirada dos sócios: sem cobrança. A quantidade será descontada do estoque.':'';dicas()}
@@ -547,31 +546,12 @@ $('formTransferencia').addEventListener('submit',e=>{e.preventDefault();if(!libe
 $('fp').addEventListener('submit',e=>{e.preventDefault();salvar($('pMsg'),async()=>{
   const n={};for(const v in VAR)for(const t in TAM)n[v+'_'+t]=+$(`p_${v}_${t}`).value;
   const anteriores={...precos};await db.doc('config/precos').set(n);const alterados=Object.keys(n).filter(k=>Number(anteriores[k])!==Number(n[k])).map(k=>k+': '+brl(Number(anteriores[k]||0))+' → '+brl(n[k]));if(alterados.length)await registrarAuditoria('precos','Alteração dos preços de tabela',{alteracoes:alterados.join(' | ')});precos=n;precoPadrao();return 'Preços salvos.'})});
-$('lista').addEventListener('click',e=>{
-  const del=e.target.dataset.del,rec=e.target.dataset.rec,m=movs.find(x=>x.id===(del||rec));
-  if(!m||!pronto||ocupado)return;
-  if(del&&armado!==del){armado=del;desenhar();return}
-  salvar($('achados'),async()=>{
-    if(del){
-      armado='';
-      const restantes=movs.filter(x=>x.id!==del);if(Object.values(saldos(restantes,'central')).some(q=>q<0)||Object.values(saldos(restantes,'fazenda')).some(q=>q<0))throw new Error('Não dá para excluir: essa alteração deixaria um dos estoques negativo. Confira as saídas e transferências posteriores.');
-      await db.collection('movimentos').doc(del).update({apagado:true});await registrarAuditoria('exclusao','Exclusão de '+NOME[m.tipo]+': '+m.qtd+' × '+VAR[m.v]+' '+(TAM[m.t]||''),{produto:VAR[m.v]+' '+(TAM[m.t]||''),quantidade:'Quantidade: '+m.qtd,data:m.data,registro:del});return 'Excluído.';
-    }
-    await db.collection('movimentos').doc(rec).update({recebido:!m.recebido});await registrarAuditoria('recebido',(m.recebido?'Reabertura':'Recebimento confirmado')+' de venda a prazo: '+m.qtd+' × '+VAR[m.v]+' '+TAM[m.t],{produto:VAR[m.v]+' '+TAM[m.t],quantidade:'Quantidade: '+m.qtd,data:m.data,cliente:m.cli||''});return 'Atualizado.';
-  });
-});
-$('exportar').addEventListener('click',()=>{
-  const c=x=>{let s=String(x??'');if(/^[=+\-@]/.test(s)&&isNaN(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-  const num=n=>String(n).replace('.',',');
-  const linhas=[['Data','Tipo','Estoque','Variedade','Tamanho','Quantidade','Preço','Total','Pagamento','Cliente','Observação']].concat(filtrados().map(m=>[br(m.data),NOME[m.tipo],m.tipo==='transferencia'?'Transferência Aparecida da Serra → Escritório Central':(m.deposito==='fazenda'?'Estoque Aparecida da Serra':'Estoque Escritório Central'),VAR[m.v],TAM[m.t]||'',m.qtd,m.preco!=null?num(m.preco):'',m.preco!=null?num((m.preco*m.qtd).toFixed(2)):'',m.pag,m.cli,m.obs]));
-  const blob=new Blob(['\ufeff'+linhas.map(l=>l.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mel-mahan-ati.csv';a.click();URL.revokeObjectURL(url);
-});
+
+
 
 for(const id of ['fazVar','fazTam','trVar','trTam'])$(id).addEventListener('change',desenharEstoqueFazenda);
 function avisar(t){$('aviso').textContent=t;$('aviso').hidden=!t}
 desenhar();
-$('exportar').hidden=false;
 (async()=>{
   try{
     db=firebase.firestore();
