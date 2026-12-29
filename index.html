@@ -192,13 +192,12 @@ label{color:#b5c2cb}
 </style>
 
 <header class="topbar"><img src="logo.webp" alt="Mahan Ati, Casa do Mel"><span class="topbar-tag">GESTÃO INTELIGENTE DO MEL</span></header>
-<section class="hero-carousel" aria-label="Imagens sobre mel e apicultura">
-  <div class="hero-slide active"><img src="https://apexhomestead.com/cdn/shop/collections/beekeeping.png?v=1769438553&width=2400" alt="Apicultor retirando quadro de mel em campo florido" fetchpriority="high"><div class="hero-caption"><span>CASA DO MEL MAHAN ATI</span><strong>O cuidado por trás de cada colheita</strong></div></div>
-  <div class="hero-slide"><img src="https://88honey.jp/cdn/shop/files/1_79fcefb6-f995-46f4-a5f7-1b8a2e67979e.png?v=1760667949&width=2000" alt="Pote de vidro com mel dourado"><div class="hero-caption"><span>QUALIDADE E SABOR</span><strong>O melhor da natureza em cada gota</strong></div></div>
-  <div class="hero-slide"><img src="https://cdn.mujnody.cz/user/vcelka-shop-cz/blog/C8pTJY3Ws61768041591.png" alt="Colmeias em campo florido"><div class="hero-caption"><span>NATUREZA EM EQUILÍBRIO</span><strong>Campos floridos que alimentam a vida</strong></div></div>
-  <div class="hero-slide"><img src="https://i.etsystatic.com/38846451/r/il/a51498/4330411122/il_fullxfull.4330411122_ehbe.jpg" alt="Abelha em detalhe sobre uma flor"><div class="hero-caption"><span>POLINIZAÇÃO</span><strong>Pequenas trabalhadoras, grande importância</strong></div></div>
-  <div class="hero-slide"><img src="https://images.squarespace-cdn.com/content/v1/68b1a8daf9a5d3499f92d03e/9e575955-2ab8-40ca-8b48-49b76e82074e/Honeycomb.jpeg?format=2500w" alt="Favo de mel com gotas douradas"><div class="hero-caption"><span>DO FAVO AO POTE</span><strong>Um produto natural, rico em história</strong></div></div>
-  <div class="hero-dots" aria-label="Navegação do carrossel"><button class="active" aria-label="Imagem 1"></button><button aria-label="Imagem 2"></button><button aria-label="Imagem 3"></button><button aria-label="Imagem 4"></button><button aria-label="Imagem 5"></button></div>
+<section class="hero-carousel" aria-label="Fotos reais dos produtos e da natureza da Mahan Ati">
+  <div class="hero-slide active"><img src="WhatsApp%20Image%202026-12-29%20at%2014.03.04.jpeg" alt="Potes e garrafas de mel Mahan Ati em ambiente rural" fetchpriority="high"><div class="hero-caption"><span>CASA DO MEL MAHAN ATI</span><strong>Mel de verdade, direto da nossa história</strong></div></div>
+  <div class="hero-slide"><img src="WhatsApp%20Image%202026-12-29%20at%2014.03.05%20(1).jpeg" alt="Garrafa de mel acompanhada de frutas"><div class="hero-caption"><span>QUALIDADE E SABOR</span><strong>O sabor natural que chega à sua mesa</strong></div></div>
+  <div class="hero-slide"><img src="WhatsApp%20Image%202026-12-29%20at%2014.03.05%20(2).jpeg" alt="Planta do Cipó Uva florida"><div class="hero-caption"><span>ORIGEM NATURAL</span><strong>A natureza que inspira o nosso mel</strong></div></div>
+  <div class="hero-slide"><img src="WhatsApp%20Image%202026-12-29%20at%2014.03.05.jpeg" alt="Mel Mahan Ati servido com frutas e colher de mel"><div class="hero-caption"><span>MAHAN ATI</span><strong>Um produto especial em cada detalhe</strong></div></div>
+  <div class="hero-dots" aria-label="Navegação do carrossel"><button class="active" aria-label="Imagem 1"></button><button aria-label="Imagem 2"></button><button aria-label="Imagem 3"></button><button aria-label="Imagem 4"></button></div>
 </section>
 <nav role="tablist" id="abas">
 <button data-t="painel" aria-selected="true">Painel</button><button data-t="venda">Registrar venda</button><button data-t="outros">Lançamentos</button><button data-t="precos">Preços</button>
@@ -310,7 +309,7 @@ let heroIndex=0;
 function showHero(i){heroIndex=(i+heroSlides.length)%heroSlides.length;heroSlides.forEach((el,n)=>el.classList.toggle('active',n===heroIndex));heroDots.forEach((el,n)=>el.classList.toggle('active',n===heroIndex))}
 heroDots.forEach((dot,i)=>dot.addEventListener('click',()=>{showHero(i);heroReset()}));
 let heroTimer=setInterval(()=>showHero(heroIndex+1),1500);
-function heroReset(){clearInterval(heroTimer);heroTimer=setInterval(()=>showHero(heroIndex+1),1000)}
+function heroReset(){clearInterval(heroTimer);heroTimer=setInterval(()=>showHero(heroIndex+1),1500)}
 
 const NOME={venda:'Venda',entrada:'Recebimento',retirada:'Retirada',quebra:'Quebra',transf:'Transferência',ajuste:'Contagem'};
 let precos={uva_300:27,uva_560:50,uva_1L:122,cer_300:15,cer_560:25,cer_1L:55};
