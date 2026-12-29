@@ -503,10 +503,33 @@ const dataNova=()=>{for(const id of ['fazData','trData'])if(!$(id).dataset.edita
 for(const id of ['fazData','trData'])$(id).addEventListener('input',e=>e.target.dataset.editada=e.target.value===hoje()?'':'1');
 camposPreco();precoPadrao();
 
-function liberarAcesso(grupo){const chave='mahanAtiAcesso_'+grupo;if(sessionStorage.getItem(chave)==='1')return true;const senha=window.prompt(grupo==='central'?'Digite a senha do Escritório Central:':'Digite a senha da Fazenda Aparecida da Serra:');const correta=grupo==='central'?'2304':'2201';if(senha===correta){sessionStorage.setItem(chave,'1');return true}if(senha!==null)alert('Senha incorreta. Acesso não liberado.');return false}
-$('abas').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const t=b.dataset.t,grupo=b.dataset.grupo;if(grupo&&!liberarAcesso(grupo))return;datas();dataNova();
-  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);
-  document.querySelectorAll('#abas button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t))});
+let grupoAtivo=null,temporizadorAcesso=null,ultimaAtividade=0,abaAtiva='painel';
+const TEMPO_INATIVIDADE=5*60*1000;
+function cancelarTemporizador(){if(temporizadorAcesso){clearTimeout(temporizadorAcesso);temporizadorAcesso=null}}
+function mostrarAba(t){abaAtiva=t;document.querySelectorAll('main section').forEach(sec=>sec.hidden=sec.id!==t);document.querySelectorAll('#abas button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
+function bloquearAcesso(mensagem=''){cancelarTemporizador();grupoAtivo=null;if(abaAtiva!=='painel')mostrarAba('painel');if(mensagem)avisar(mensagem)}
+function agendarBloqueio(){cancelarTemporizador();if(!grupoAtivo)return;temporizadorAcesso=setTimeout(()=>bloquearAcesso('Acesso bloqueado após 5 minutos sem atividade. Informe a senha novamente para continuar.'),TEMPO_INATIVIDADE)}
+function registrarAtividade(){if(!grupoAtivo)return;ultimaAtividade=Date.now();agendarBloqueio()}
+function liberarAcesso(grupo){
+  if(grupoAtivo===grupo&&Date.now()-ultimaAtividade<TEMPO_INATIVIDADE){registrarAtividade();return true}
+  if(grupoAtivo)bloquearAcesso();
+  const senha=window.prompt(grupo==='central'?'Digite a senha do Escritório Central:':'Digite a senha da Fazenda Aparecida da Serra:');
+  const correta=grupo==='central'?'2304':'2201';
+  if(senha===correta){grupoAtivo=grupo;ultimaAtividade=Date.now();agendarBloqueio();avisar('Acesso liberado. A tela será bloqueada após 5 minutos sem atividade.');return true}
+  if(senha!==null)alert('Senha incorreta. Acesso não liberado.');
+  return false
+}
+document.addEventListener('pointerdown',registrarAtividade,true);
+document.addEventListener('keydown',registrarAtividade,true);
+document.addEventListener('touchstart',registrarAtividade,{capture:true,passive:true});
+document.addEventListener('scroll',registrarAtividade,true);
+$('abas').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-t]');if(!b)return;
+  const t=b.dataset.t,grupo=b.dataset.grupo;
+  if(grupo){if(!liberarAcesso(grupo))return}
+  else if(grupoAtivo)bloquearAcesso();
+  datas();dataNova();mostrarAba(t);
+});
 document.querySelector('main').addEventListener('input',e=>{
   if(e.target.id==='vVar'||e.target.id==='vTam')precoPadrao();
   if(e.target.id.startsWith('f'))desenhar();else dicas();
