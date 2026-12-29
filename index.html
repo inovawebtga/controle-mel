@@ -291,7 +291,7 @@ label input,label select{font-size:16px}
 <p class="info" id="vInfo"></p>
 <button class="principal">Salvar venda</button>
 <p class="info" id="vMsg" role="status"></p>
-</form></section>
+</form><h2>Histórico de vendas</h2><p class="section-intro">Somente vendas realizadas no Escritório Central. Retiradas dos sócios aparecem no histórico do estoque central.</p><div id="historicoVendas" class="historico-registros"></div></section>
 
 <section id="outros" hidden><h2>Estoque Escritório Central</h2><p class="section-intro">Registre as movimentações do estoque central. O histórico abaixo é somente para consulta.</p><div id="historicoCentral" class="historico-registros"></div><h2>Registrar movimentação</h2>
 <form id="fo">
@@ -433,10 +433,12 @@ function desenharHistoricos(){
     const status=m.pag==='A prazo'?(m.recebido?' · Recebido':' · Em aberto'):'';
     return `<article class="registro-item"><div><strong>${esc(tipo)} · ${esc(String(m.qtd))} × ${esc(VAR[m.v]||'Produto')} ${esc(TAM[m.t]||'')}</strong><small>${detalhes}${status?' · '+esc(status):''}</small></div><strong class="registro-valor">${esc(valor)}</strong></article>`;
   };
-  const central=todos().filter(m=>m.tipo==='transferencia'?m.depositoDestino==='central':(m.deposito||'central')==='central');
+  const central=todos().filter(m=>m.tipo==='transferencia'?m.depositoDestino==='central':(m.tipo!=='venda'&&(m.deposito||'central')==='central'));
   const fazenda=movs.filter(m=>m.tipo==='transferencia'?m.depositoOrigem==='fazenda':m.deposito==='fazenda');
   const transferencias=movs.filter(m=>m.tipo==='transferencia');
   const render=(id,lista,vazio)=>{$(id).innerHTML=lista.length?lista.slice(0,500).map(item).join(''):`<p class="historico-vazio">${vazio}</p>`};
+  const vendas=todos().filter(m=>m.tipo==='venda');
+  render('historicoVendas',vendas,'Nenhuma venda registrada no período.');
   render('historicoCentral',central,'Nenhuma movimentação registrada no Escritório Central.');
   render('historicoFazenda',fazenda,'Nenhuma movimentação registrada na Fazenda.');
   render('historicoTransferencias',transferencias,'Nenhuma transferência registrada.');
