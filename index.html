@@ -130,7 +130,40 @@ main button:focus-visible{outline:3px solid #f4b51b!important;outline-offset:3px
 .hero-dots button.active{width:26px;border-radius:8px;background:#ffd15b}
 @media(max-width:600px){.hero-carousel{height:260px}.hero-slide img{object-fit:contain}.hero-caption{max-width:84%;bottom:44px}.hero-caption strong{font-size:21px}.hero-caption span{font-size:9px;letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){.hero-slide{transition:none}}
-</style><style id="mahan-auditoria">#identidadeOverlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:#03080de8;backdrop-filter:blur(8px)}#identidadeBox{width:min(440px,100%);padding:28px;background:linear-gradient(145deg,#1b2b36,#101820);border:1px solid #b98b2d;border-radius:18px;color:#f4f6f8}#identidadeBox h2{margin:0;color:#ffd15b}#identidadeBox p,#identidadeBox small{color:#c2cdd5;font-size:14px}#identidadeBox input{width:100%;padding:13px;background:#fff;color:#17212b;border-radius:9px;margin:8px 0}#identidadeBox button{width:100%;padding:12px;background:#f4b51b;color:#211805;border:0;border-radius:9px;font-weight:800}#usuarioAtivo{color:#c5d0d8;font-size:11px}#auditoria{color:#edf3f7}.audit-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0}.audit-lista{display:grid;gap:9px}.audit-item{padding:14px 16px;border:1px solid #344653;border-radius:12px;background:linear-gradient(145deg,#172630,#101820)}.audit-item strong{color:#ffd15b}.audit-item small{display:block;color:#9eafbb;margin-top:5px}.audit-vazio{padding:20px;border:1px dashed #52616b;border-radius:12px;color:#aebbc5}</style></head>
+</style><style id="mahan-auditoria">#identidadeOverlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:#03080de8;backdrop-filter:blur(8px)}#identidadeBox{width:min(440px,100%);padding:28px;background:linear-gradient(145deg,#1b2b36,#101820);border:1px solid #b98b2d;border-radius:18px;color:#f4f6f8}#identidadeBox h2{margin:0;color:#ffd15b}#identidadeBox p,#identidadeBox small{color:#c2cdd5;font-size:14px}#identidadeBox input{width:100%;padding:13px;background:#fff;color:#17212b;border-radius:9px;margin:8px 0}#identidadeBox button{width:100%;padding:12px;background:#f4b51b;color:#211805;border:0;border-radius:9px;font-weight:800}#usuarioAtivo{color:#c5d0d8;font-size:11px}#auditoria{color:#edf3f7}.audit-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0}.audit-lista{display:grid;gap:9px}.audit-item{padding:14px 16px;border:1px solid #344653;border-radius:12px;background:linear-gradient(145deg,#172630,#101820)}.audit-item strong{color:#ffd15b}.audit-item small{display:block;color:#9eafbb;margin-top:5px}.audit-vazio{padding:20px;border:1px dashed #52616b;border-radius:12px;color:#aebbc5}</style>
+<style id="mahan-executive-dashboard">
+.dash-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:10px 0 16px}
+.dash-heading h2{font-size:clamp(21px,2.4vw,27px)!important;line-height:1.15;margin:5px 0 5px!important;color:#f5cb62!important;letter-spacing:-.6px}
+.dash-heading p{margin:0;color:#9eafbb;font-size:13px}
+.dash-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#d8a72f}
+.dash-live{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #285d49;background:#10271f;color:#9be1b8;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:700}
+.dash-live i{width:7px;height:7px;border-radius:50%;background:#35c77a;box-shadow:0 0 0 4px #35c77a20}
+#estoque.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#estoque .stock-board{margin:0;min-width:0;transition:transform .25s,border-color .25s,box-shadow .25s}
+#estoque .stock-board:hover{transform:translateY(-3px);border-color:#bd9138;box-shadow:0 18px 38px #0008}
+#estoque .stock-top{min-height:112px;padding:18px 20px}
+#estoque .stock-top strong{font-size:19px}
+#estoque .stock-total strong{font-size:32px}
+#estoque .stock-table-wrap{padding:6px 12px 0}
+#estoque .stock-table th,#estoque .stock-table td{padding:10px 9px}
+#estoque .stock-table td{font-size:15px}
+#total{margin:10px 2px 24px;color:#9eafbb;font-size:12px}
+.sales-heading{margin-top:30px}
+.sales-period{display:flex;align-items:center;gap:12px;margin:12px 0 10px;color:#aab8c3;font-size:12px}
+.sales-period input{max-width:180px;min-height:38px;padding:7px 10px}
+#resumo. nums{display:grid}
+#resumo.nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:10px 0 18px}
+#resumo .kpi-card{min-height:132px;padding:17px 18px}
+#resumo .kpi-card:nth-child(1){border-top:2px solid #f4b51b}
+#resumo .kpi-card:nth-child(2){border-top:2px solid #40c98a}
+#resumo .kpi-card:nth-child(3){border-top:2px solid #36a9df}
+#resumo .kpi-card:nth-child(4){border-top:2px solid #b68be8}
+#resumo .kpi-card:nth-child(5){border-top:2px solid #e59a22}
+#resumo .kpi-card:nth-child(6){border-top:2px solid #e87979}
+.search-heading{margin-top:34px}
+@media(max-width:850px){#estoque.duo{grid-template-columns:1fr}.dash-live{font-size:10px}.stock-board{max-width:none}}
+@media(max-width:620px){.dash-heading{align-items:flex-start;flex-direction:column;gap:10px}.dash-live{align-self:flex-start}#resumo.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#resumo .kpi-card{min-height:122px;padding:13px}.sales-period{align-items:flex-start;flex-direction:column;gap:6px}}
+</style></head>
 <body>
 <style>
 .faixa{height:64px;overflow:hidden;background:#000}
@@ -200,7 +233,7 @@ label{color:#b5c2cb}
   <div class="hero-dots" aria-label="Navegação do carrossel"><button class="active" aria-label="Imagem 1"></button><button aria-label="Imagem 2"></button><button aria-label="Imagem 3"></button><button aria-label="Imagem 4"></button></div>
 </section>
 <nav role="tablist" id="abas">
-<button data-t="painel" aria-selected="true">Painel</button><button data-t="venda" data-grupo="central">Registrar venda</button><button data-t="outros" data-grupo="central">Lançamentos</button><button data-t="precos">Preços</button><button data-t="auditoria">Auditoria</button><button data-t="estoqueFazenda" data-grupo="fazenda">Estoque Aparecida da Serra</button><button data-t="transferencia" data-grupo="fazenda">Transferência de estoque</button>
+<button data-t="painel" aria-selected="true">Painel</button><button data-t="venda" data-grupo="central">Registrar venda</button><button data-t="outros" data-grupo="central">Estoque Escritório Central</button><button data-t="precos">Preços</button><button data-t="auditoria">Auditoria</button><button data-t="estoqueFazenda" data-grupo="fazenda">Estoque Aparecida da Serra</button><button data-t="transferencia" data-grupo="fazenda">Transferência de estoque</button>
 </nav>
 <main>
 <div id="aviso" role="status">Carregando o estoque…</div>
@@ -224,15 +257,14 @@ input,select{font:inherit;width:100%;padding:9px 10px;border:1px solid #cbc6b8;b
 .mini.perigo{background:var(--bad);color:#fff;border-color:var(--bad)}
 </style>
 <section id="painel">
-<h2>Estoque Escritório Central</h2>
+<div class="dash-heading"><div><span class="dash-eyebrow">MAHAN ATI · GESTÃO</span><h2>Visão geral dos estoques</h2><p>Acompanhe o saldo da fazenda e do escritório em um só lugar.</p></div><span class="dash-live"><i></i> Atualização em tempo real</span></div>
 <div class="duo" id="estoque"></div>
 <p id="total"></p>
-<h2 id="tituloMes">Vendas do mês</h2>
-<div class="nums" id="resumo"></div>
+<div class="dash-heading sales-heading"><div><span class="dash-eyebrow">DESEMPENHO COMERCIAL</span><h2 id="tituloMes">Indicadores de vendas</h2><p>Resultados das vendas realizadas no período selecionado.</p></div></div>
+<div class="sales-period"><label for="fMes">Período dos indicadores</label><input type="month" id="fMes" aria-label="Mês"></div><div class="nums" id="resumo"></div>
 <div class="chart-panel" id="graficoVendas" aria-label="Gráfico dinâmico de vendas do mês"></div>
-<h2>Pesquisar lançamentos</h2>
+<div class="dash-heading search-heading"><div><span class="dash-eyebrow">CONSULTA E CONFERÊNCIA</span><h2>Pesquisar movimentações</h2><p>Encontre vendas, entradas, retiradas e transferências.</p></div></div>
 <div class="filtros">
-<input type="month" id="fMes" aria-label="Mês">
 <select id="fTipo" aria-label="Tipo"><option value="venda">Vendas</option><option value="socio">Retiradas dos sócios</option><option value="">Tudo</option><option value="entrada">Recebimentos</option><option value="retirada">Retiradas</option><option value="quebra">Quebras</option><option value="ajuste">Contagens</option><option value="transferencia">Transferências recebidas</option></select>
 <select id="fVar" aria-label="Variedade"><option value="">Todas as variedades</option><option value="uva">Cipó Uva</option><option value="cer">Cerrado</option></select>
 
@@ -366,23 +398,35 @@ function desenharGrafico(mes,vendas){
   const max=Math.max(1,...dias.map(d=>porDia[d]));
   $('graficoVendas').innerHTML=`<div class="chart-head"><div><div class="chart-title">Movimento de vendas</div><div class="chart-subtitle">Unidades vendidas por dia · ${br(mes+'-01').slice(3)}</div></div><span class="chart-total">${total} unidades no mês</span></div><div class="chart-bars">${dias.map((d,i)=>{const q=porDia[d],h=Math.max(4,Math.round(q/max*100));return `<div class="chart-col"><div class="chart-bar-wrap" style="--bar-h:${h}%"><span class="chart-tip">${d}/${mes.slice(5)} · ${q} un.</span><div class="chart-bar" style="height:${h}%;animation-delay:${Math.min(i,18)*.025}s"></div></div><span class="chart-label">${d}</span></div>`}).join('')}</div>`;
 }
-function desenhar(){
-  const s=saldos(movs);let geral=0,kg=0;
+function montarCartaoEstoque(deposito,titulo,kicker,subtitulo){
+  const s=saldos(movs,deposito);let geral=0,kg=0;
   const linhas=Object.entries(TAM).map(([t,tn])=>'<tr><td>'+tn+'</td>'+Object.keys(VAR).map(v=>{const q=s[v+t]||0;geral+=q;kg+=q*KG[t];return `<td class="${q<10?'baixo':''}">${q}</td>`}).join('')+'</tr>').join('');
-  $('estoque').innerHTML=`<div class="stock-board"><div class="stock-top"><div><span class="stock-kicker">VISÃO GERAL</span><strong>Estoque Escritório Central</strong><small>Saldo disponível para vendas e operações do escritório</small></div><div class="stock-total"><strong>${geral}</strong><span>unidades</span></div></div><div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>Tamanho</th><th>Cipó Uva</th><th>Cerrado</th></tr></thead><tbody>${linhas}</tbody></table></div><div class="stock-foot"><span>Peso estimado total</span><strong>${kg.toLocaleString('pt-BR',{maximumFractionDigits:1})} kg</strong></div></div>`;
-  $('total').textContent=pronto?`Estoque do Escritório Central: ${geral} unidades (${kg.toLocaleString('pt-BR',{maximumFractionDigits:1})} kg). Em destaque: menos de 10 unidades.`:'';
+  return {geral,kg,html:`<div class="stock-board"><div class="stock-top"><div><span class="stock-kicker">${kicker}</span><strong>${titulo}</strong><small>${subtitulo}</small></div><div class="stock-total"><strong>${geral}</strong><span>unidades</span></div></div><div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>Tamanho</th><th>Cipó Uva</th><th>Cerrado</th></tr></thead><tbody>${linhas}</tbody></table></div><div class="stock-foot"><span>Peso estimado total</span><strong>${kg.toLocaleString('pt-BR',{maximumFractionDigits:1})} kg</strong></div></div>`};
+}
+function desenhar(){
+  const central=montarCartaoEstoque('central','Estoque Escritório Central','OPERAÇÃO COMERCIAL','Saldo disponível para vendas e operações do escritório');
+  const fazenda=montarCartaoEstoque('fazenda','Estoque Aparecida da Serra','BENEFICIAMENTO · FAZENDA','Mel beneficiado aguardando transferência ao escritório');
+  $('estoque').innerHTML=central.html+fazenda.html;
+  $('total').textContent=pronto?`Central: ${central.geral} un. · Fazenda: ${fazenda.geral} un. · Total armazenado: ${central.geral+fazenda.geral} un.`:'';
   desenharEstoqueFazenda();
 
   const mes=$('fMes').value||hoje().slice(0,7);
   const vend=todos().filter(m=>m.tipo==='venda'&&m.pag!=='Sócios'&&m.data.startsWith(mes));
   const soma=f=>vend.reduce((a,m)=>a+f(m),0);
-  $('tituloMes').textContent='Vendas de '+br(mes);
-  const receber=movs.filter(m=>m.tipo==='venda'&&m.pag==='A prazo'&&!m.recebido).reduce((a,m)=>a+m.qtd*m.preco,0);
+  const faturamento=soma(m=>m.qtd*(m.preco||0));
+  const recebiveis=movs.filter(m=>m.tipo==='venda'&&m.pag==='A prazo'&&!m.recebido);
+  const receber=recebiveis.reduce((a,m)=>a+m.qtd*(m.preco||0),0);
+  const ticket=vend.length?faturamento/vend.length:0;
+  const unidades=vend.reduce((a,m)=>a+m.qtd,0);
+  const peso=soma(m=>m.qtd*(KG[m.t]||0));
+  $('tituloMes').textContent='Indicadores de vendas · '+br(mes+'-01').slice(3);
   $('resumo').innerHTML=[
-    ['Unidades vendidas',vend.reduce((a,m)=>a+m.qtd,0),'▦','Quantidade no período'],
-    ['Peso comercializado',soma(m=>m.qtd*(KG[m.t]||0)).toLocaleString('pt-BR',{maximumFractionDigits:1})+' kg','◈','Volume convertido em kg'],
-    ['Faturamento',vend.length&&vend.every(m=>m.preco==null)?'Sem preços':brl(soma(m=>m.qtd*(m.preco||0))),'↗','Vendas com preço registrado'],
-    ['A receber',brl(receber),'◷','Vendas a prazo em aberto']
+    ['Faturamento',brl(faturamento),'↗',`${vend.length} vendas registradas no período`],
+    ['Unidades vendidas',unidades.toLocaleString('pt-BR'),'▦','Volume total vendido no período'],
+    ['Peso comercializado',peso.toLocaleString('pt-BR',{maximumFractionDigits:1})+' kg','◈','Peso estimado pelos tamanhos'],
+    ['Número de vendas',vend.length.toLocaleString('pt-BR'),'▤','Operações comerciais concluídas'],
+    ['Ticket médio',brl(ticket),'◎','Faturamento dividido pelas vendas'],
+    ['A receber',brl(receber),'◷',`${recebiveis.length} vendas a prazo em aberto`]
   ].map(([r,v,i,meta])=>`<div class="kpi-card"><div class="kpi-top"><span>${r}</span><span class="kpi-icon">${i}</span></div><strong class="kpi-value">${v}</strong><span class="kpi-meta">${meta}</span></div>`).join('');
   desenharGrafico(mes,vend);
 
@@ -399,9 +443,8 @@ function filtrados(){
   return todos().filter(m=>(m.deposito!=='fazenda'||m.tipo==='transferencia')&&(!mes||m.data.startsWith(mes))&&(!tp||m.tipo===tp)&&(!v||m.v===v)&&(!p||m.pag===p)&&(!q||((m.cli||'')+' '+(m.obs||'')).toLowerCase().includes(q)));
 }
 function desenharEstoqueFazenda(){
-  const s=saldos(movs,'fazenda');let total=0,kg=0;
-  const linhas=Object.entries(TAM).map(([t,n])=>'<tr><td>'+n+'</td>'+Object.keys(VAR).map(v=>{const q=s[v+t]||0;total+=q;kg+=q*KG[t];return `<td class="${q<10?'baixo':''}">${q}</td>`}).join('')+'</tr>').join('');
-  const html=`<div class="stock-board"><div class="stock-top"><div><span class="stock-kicker">FAZENDA · APARECIDA DA SERRA</span><strong>Estoque beneficiado</strong><small>Disponível para transferência ao escritório</small></div><div class="stock-total"><strong>${total}</strong><span>unidades</span></div></div><div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>Tamanho</th><th>Cipó Uva</th><th>Cerrado</th></tr></thead><tbody>${linhas}</tbody></table></div><div class="stock-foot"><span>Peso estimado total</span><strong>${kg.toLocaleString('pt-BR',{maximumFractionDigits:1})} kg</strong></div></div>`;
+  const s=saldos(movs,'fazenda');
+  const html=montarCartaoEstoque('fazenda','Estoque Aparecida da Serra','FAZENDA · BENEFICIAMENTO','Disponível para transferência ao escritório').html;
   $('saldoFazenda').innerHTML=html;$('saldoTransferencia').innerHTML=html;
   const k=$('fazVar').value+$('fazTam').value;$('fazInfo').textContent=pronto?`Saldo atual deste produto na fazenda: ${s[k]||0} unidades.`:'';
   const kt=$('trVar').value+$('trTam').value;$('trInfo').textContent=pronto?`Disponível para transferir: ${s[kt]||0} unidades.`:'';
